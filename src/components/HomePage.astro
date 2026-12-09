@@ -1,6 +1,9 @@
 ---
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
+import { GlassProvider } from './islands/GlassProvider';
+import { HeroActions } from './islands/HeroActions';
+import { ProjectCards } from './islands/ProjectCards';
 import { PROJECTS, TECH_CATEGORIES } from '../data/site';
 
 interface Props {
@@ -61,20 +64,13 @@ const t = isEn
       contactCta: 'Contactar Directamente',
     };
 
-const projects = PROJECTS.map((p) => ({
-  title: p.title,
-  role: p.role[L],
-  description: p.description[L],
-  tech: p.tech,
-  link: p.link,
-}));
-
 const categories = TECH_CATEGORIES.map((c) => ({
   title: c.title[L],
   techs: c.techs,
 }));
 ---
 
+<GlassProvider client:load />
 <SiteHeader lang={lang} />
 
 <main class="flex-grow">
@@ -102,20 +98,12 @@ const categories = TECH_CATEGORIES.map((c) => ({
         {t.lead}
       </p>
 
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a
-          href="#projects"
-          class="w-full sm:w-auto px-8 py-4 rounded-full bg-mg-cream text-mg-ink font-semibold transition-transform duration-500 hover:scale-105"
-        >
-          {t.ctaProjects}
-        </a>
-        <a
-          href={`${base}${isEn ? '/en/blog/' : '/blog/'}`}
-          class="w-full sm:w-auto px-8 py-4 rounded-full border border-mg-cream/20 text-mg-cream font-semibold hover:border-mg-violet transition-colors duration-300"
-        >
-          {t.ctaBlog}
-        </a>
-      </div>
+      <HeroActions
+        projectsLabel={t.ctaProjects}
+        blogLabel={t.ctaBlog}
+        blogHref={`${base}${isEn ? '/en/blog/' : '/blog/'}`}
+        client:visible
+      />
     </div>
   </section>
 
@@ -156,34 +144,13 @@ const categories = TECH_CATEGORIES.map((c) => ({
         {t.projectsLabel}
       </h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {
-          projects.map((project) => (
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noreferrer"
-              class="group block relative overflow-hidden glass p-10 md:p-12 rounded-3xl border border-mg-cream/5 hover:border-mg-violet/40 transition-colors duration-500 h-full flex flex-col justify-between"
-            >
-              <div class="relative z-10 mb-12">
-                <p class="text-mg-violet text-xs font-bold tracking-widest uppercase mb-4">{project.role}</p>
-                <h3 class="text-3xl md:text-4xl font-bold tracking-tighter mb-4 group-hover:translate-x-1 transition-transform duration-500">
-                  {project.title}
-                </h3>
-                <p class="text-mg-cream/50 font-light max-w-sm leading-relaxed">{project.description}</p>
-              </div>
-
-              <div class="relative z-10 flex flex-wrap gap-2 mt-auto pt-8 border-t border-mg-cream/10">
-                {project.tech.map((tech) => (
-                  <span class="px-3 py-1 bg-mg-cream/5 border border-mg-cream/10 rounded-full text-[10px] uppercase tracking-widest text-mg-cream/70 font-medium">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </a>
-          ))
-        }
-      </div>
+      <ProjectCards
+        projects={PROJECTS}
+        lang={lang}
+        roleLabel={(p) => p.role[L]}
+        descriptionLabel={(p) => p.description[L]}
+        client:visible
+      />
     </div>
   </section>
 

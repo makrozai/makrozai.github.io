@@ -1,15 +1,11 @@
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import tailwindcss from '@tailwindcss/vite';
-import mdx from '@mdx-js/rollup';
+import { fileURLToPath } from 'node:url';
 
-// https://vitejs.dev/config/
+// Vitest-only config. The site itself builds with astro.config.mjs.
 export default defineConfig({
-  plugins: [
-    { enforce: 'pre', ...mdx() },
-    react({ include: /\.(jsx|js|mdx|md|tsx|ts)$/ }),
-    tailwindcss(),
-  ],
-  // Dynamic base calculation for GitHub Pages vs Local Development
-  base: process.env.GITHUB_REPOSITORY ? `/${process.env.GITHUB_REPOSITORY.split('/')[1]}/` : '/',
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
 });

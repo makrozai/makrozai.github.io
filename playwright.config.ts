@@ -8,7 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: 'html',
   use: {
-    baseURL: 'http://localhost:5173/makrozai',
+    baseURL: 'http://localhost:4321/makrozai',
     trace: 'on-first-retry',
   },
   projects: [
@@ -23,7 +23,8 @@ export default defineConfig({
   ],
   webServer: {
     command: 'pnpm dev',
-    url: 'http://localhost:5173/makrozai',
+    url: 'http://localhost:4321/makrozai/',
     reuseExistingServer: !process.env.CI,
+    timeout: 120_000,
   },
 });
