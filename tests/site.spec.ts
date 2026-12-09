@@ -81,6 +81,24 @@ test('English alternate is reachable', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Scalable systems');
 });
 
+test('brand manual documents palette, logo rules and the mascot', async ({ page }) => {
+  const response = await page.goto(`${BASE}/brand/`);
+  expect(response?.status()).toBe(200);
+
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('makrozai');
+
+  // Every official colour is documented with its hex.
+  for (const hex of ['#fffaca', '#eb99ff', '#b342e8', '#5e1d89', '#250d3a']) {
+    await expect(page.getByText(hex, { exact: true })).toBeVisible();
+  }
+
+  // Usage rules and the mascot story.
+  await expect(page.getByRole('heading', { name: 'Reglas de uso' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Nix' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 3, name: 'Nix' })).toBeVisible();
+  await expect(page.getByText(/gato espacial/)).toBeVisible();
+});
+
 test('unknown route returns the 404 page', async ({ page }) => {
   const response = await page.goto(`${BASE}/no-existe/`);
   expect(response?.status()).toBe(404);
