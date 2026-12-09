@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ==========================================================================
+   makrozai design tokens — brand palette
+   Source: brand manual (odd/tasks/makrozai-web-rebrand.md, S2/S6)
+   ========================================================================== */
+@theme {
+  /* Brand palette */
+  --color-mg-cream: #fffaca;
+  --color-mg-orchid: #eb99ff;
+  --color-mg-violet: #b342e8;
+  --color-mg-violet-mid: #5e1d89;
+  --color-mg-ink: #250d3a;
+
+  /* Semantic aliases */
+  --color-mg-bg: #250d3a;
+  --color-mg-surface: #2f1247;
+  --color-mg-accent: #b342e8;
+  --color-mg-accent-soft: #eb99ff;
+
+  /* Typography: sans for body/UI, display for headlines */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-mg-ink);
+  color: var(--color-mg-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+/* Glass surface — CSS fallback used when WebGL2/reduced-motion applies */
+.glass {
+  background: rgba(37, 13, 58, 0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 250, 202, 0.08);
+}
+
+/* Prose defaults for blog articles */
+.prose {
+  --tw-prose-body: rgba(255, 250, 202, 0.78);
+  --tw-prose-headings: #fffaca;
+  --tw-prose-links: #eb99ff;
+  --tw-prose-bold: #fffaca;
+  --tw-prose-code: #fffaca;
+  --tw-prose-quotes: #eb99ff;
+  --tw-prose-quote-borders: #b342e8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -4,16 +4,20 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "eslint .",
-    "preview": "vite preview",
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "lint": "oxlint .",
     "test": "vitest run"
   },
   "dependencies": {
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/sitemap": "^3.7.7",
     "@emailjs/browser": "^4.4.1",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
+    "astro": "^7.4.14",
     "clsx": "^2.1.1",
     "framer-motion": "^12.42.0",
     "gsap": "^3.15.0",
@@ -26,6 +30,7 @@
     "three": "^0.185.0"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@mdx-js/react": "^3.1.1",
     "@mdx-js/rollup": "^3.1.1",
     "@playwright/test": "^1.61.1",

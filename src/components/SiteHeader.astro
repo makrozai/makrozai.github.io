@@ -1,0 +1,70 @@
+---
+interface Props {
+  lang?: 'es' | 'en';
+}
+const { lang = 'es' } = Astro.props;
+const base = '/makrozai';
+const isEn = lang === 'en';
+
+const t = isEn
+  ? {
+      about: 'About',
+      projects: 'Projects',
+      blog: 'Blog',
+      brand: 'Brand',
+      contact: 'Contact',
+      home: '/',
+      blogPath: '/en/blog/',
+      brandPath: '/brand/',
+      langLabel: 'ES',
+      langPath: '/',
+    }
+  : {
+      about: 'Acerca',
+      projects: 'Proyectos',
+      blog: 'Blog',
+      brand: 'Marca',
+      contact: 'Contacto',
+      home: '/',
+      blogPath: '/blog/',
+      brandPath: '/brand/',
+      langLabel: 'EN',
+      langPath: '/en/',
+    };
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 px-4 md:px-8 py-6">
+  <nav
+    aria-label="Main"
+    class="max-w-7xl mx-auto glass rounded-2xl md:rounded-full px-6 py-4 flex flex-col md:flex-row items-center justify-between shadow-2xl shadow-black/50"
+  >
+    <a
+      href={`${base}${t.home}`}
+      class="text-2xl font-black tracking-tighter mb-4 md:mb-0 font-[family-name:var(--font-display)] text-mg-cream"
+    >
+      makrozai<span class="text-mg-violet">.</span>
+    </a>
+
+    <div
+      class="flex flex-wrap justify-center items-center gap-x-8 gap-y-4 text-sm font-semibold text-mg-cream/60 tracking-wide uppercase"
+    >
+      <a href={`${base}${t.home}#about`} class="hover:text-mg-cream transition-colors duration-300">{t.about}</a>
+      <a href={`${base}${t.home}#projects`} class="hover:text-mg-cream transition-colors duration-300">{t.projects}</a>
+      <a href={`${base}${t.blogPath}`} class="hover:text-mg-cream transition-colors duration-300">{t.blog}</a>
+      <a href={`${base}${t.brandPath}`} class="hover:text-mg-cream transition-colors duration-300">{t.brand}</a>
+      <a
+        href={`${base}${t.home}#contact`}
+        class="text-mg-orchid hover:text-mg-violet transition-colors duration-300"
+      >
+        {t.contact}
+      </a>
+      <a
+        href={`${base}${t.langPath}`}
+        hreflang={isEn ? 'es' : 'en'}
+        class="px-3 py-1 rounded-full border border-mg-cream/20 text-xs text-mg-cream/80 hover:border-mg-violet hover:text-mg-cream transition-colors"
+      >
+        {t.langLabel}
+      </a>
+    </div>
+  </nav>
+</header>

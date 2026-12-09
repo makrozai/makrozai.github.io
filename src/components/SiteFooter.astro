@@ -1,0 +1,45 @@
+---
+interface Props {
+  lang?: 'es' | 'en';
+}
+const { lang = 'es' } = Astro.props;
+const base = '/makrozai';
+const isEn = lang === 'en';
+const year = new Date().getFullYear();
+
+const links = isEn
+  ? [
+      { label: 'GitHub', href: 'https://github.com/makrozai' },
+      { label: 'LinkedIn', href: 'https://linkedin.com/in/makrozai' },
+      { label: 'Blog', href: `${base}/en/blog/` },
+      { label: 'Brand', href: `${base}/brand/` },
+    ]
+  : [
+      { label: 'GitHub', href: 'https://github.com/makrozai' },
+      { label: 'LinkedIn', href: 'https://linkedin.com/in/makrozai' },
+      { label: 'Blog', href: `${base}/blog/` },
+      { label: 'Marca', href: `${base}/brand/` },
+    ];
+---
+
+<footer class="w-full pb-12 pt-8 text-sm border-t border-mg-cream/5">
+  <div
+    class="max-w-4xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-mg-cream/40 font-medium tracking-wide"
+  >
+    <p>© {year} makrozai. {isEn ? 'All rights reserved.' : 'Todos los derechos reservados.'}</p>
+    <div class="flex gap-8 mt-6 md:mt-0">
+      {
+        links.map((l) => (
+          <a
+            href={l.href}
+            target={l.href.startsWith('http') ? '_blank' : undefined}
+            rel={l.href.startsWith('http') ? 'noreferrer' : undefined}
+            class="hover:text-mg-cream transition-colors"
+          >
+            {l.label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</footer>

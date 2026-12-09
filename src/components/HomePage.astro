@@ -1,0 +1,243 @@
+---
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import { PROJECTS, TECH_CATEGORIES } from '../data/site';
+
+interface Props {
+  lang?: 'es' | 'en';
+}
+const { lang = 'es' } = Astro.props;
+const base = '/makrozai';
+const isEn = lang === 'en';
+const L = isEn ? 'en' : 'es';
+
+const t = isEn
+  ? {
+      eyebrow: 'Marco Condori — Full Stack & AI Engineer',
+      h1a: 'Scalable systems.',
+      h1b: 'Real intelligence.',
+      lead: 'High-performance backend architecture and AI models in production. Built with absolute precision.',
+      ctaProjects: 'Projects',
+      ctaBlog: 'Blog',
+      aboutLabel: 'Profile',
+      aboutName: 'Marco Condori',
+      aboutLocation: 'LATAM / Global',
+      aboutStrong: 'Distributed Systems',
+      aboutAnd: 'and',
+      aboutStrong2: 'Artificial Intelligence',
+      aboutRest:
+        '. I build ultra-low-latency backend architectures and immersive user experiences.',
+      aboutPhilosophy:
+        'From Peru to the world, my engineering philosophy is built on removing unnecessary complexity. Every line of code, every deployed model and every WebGL render has an absolute purpose: pure performance and uncompromising aesthetics.',
+      projectsLabel: 'Featured work',
+      stackLabel: 'Technology ecosystem',
+      contactTitle: "Let's build the",
+      contactTitle2: 'next level.',
+      contactLead: 'Open to engineering roles, AI consulting and high-impact architecture projects.',
+      contactCta: 'Contact directly',
+    }
+  : {
+      eyebrow: 'Marco Condori — Full Stack & AI Engineer',
+      h1a: 'Sistemas Escalables.',
+      h1b: 'Inteligencia Real.',
+      lead: 'Arquitectura backend de alto rendimiento y modelos de IA en producción. Diseñado con absoluta precisión.',
+      ctaProjects: 'Proyectos',
+      ctaBlog: 'Artículos',
+      aboutLabel: 'Perfil',
+      aboutName: 'Marco Condori',
+      aboutLocation: 'LATAM / Global',
+      aboutStrong: 'Sistemas Distribuidos',
+      aboutAnd: 'e',
+      aboutStrong2: 'Inteligencia Artificial',
+      aboutRest:
+        '. Construyo arquitecturas backend de latencia ultra-baja y experiencias de usuario inmersivas.',
+      aboutPhilosophy:
+        'Desde Perú hacia el mundo, mi filosofía de ingeniería se basa en la eliminación de complejidad innecesaria. Cada línea de código, cada modelo desplegado y cada render de WebGL tiene un propósito absoluto: rendimiento puro y estética inquebrantable.',
+      projectsLabel: 'Trabajo Destacado',
+      stackLabel: 'Ecosistema Tecnológico',
+      contactTitle: 'Construyamos el',
+      contactTitle2: 'siguiente nivel.',
+      contactLead: 'Abierto a roles de ingeniería, consultoría en IA y proyectos arquitectónicos de alto impacto.',
+      contactCta: 'Contactar Directamente',
+    };
+
+const projects = PROJECTS.map((p) => ({
+  title: p.title,
+  role: p.role[L],
+  description: p.description[L],
+  tech: p.tech,
+  link: p.link,
+}));
+
+const categories = TECH_CATEGORIES.map((c) => ({
+  title: c.title[L],
+  techs: c.techs,
+}));
+---
+
+<SiteHeader lang={lang} />
+
+<main class="flex-grow">
+  <!-- Hero -->
+  <section class="relative min-h-screen flex items-center justify-center pt-28 pb-12 overflow-hidden">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div
+        class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[60vw] h-[60vw] max-w-[700px] max-h-[700px] rounded-full opacity-25 blur-[120px]"
+        style="background: radial-gradient(circle, #b342e8 0%, transparent 70%)"
+      >
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+      <p class="text-xs md:text-sm text-mg-cream/50 font-medium tracking-[0.2em] uppercase mb-8">
+        {t.eyebrow}
+      </p>
+
+      <h1 class="text-5xl md:text-8xl font-bold tracking-tighter mb-8 leading-[1] font-[family-name:var(--font-display)]">
+        {t.h1a}<br />
+        <span class="text-mg-violet font-medium">{t.h1b}</span>
+      </h1>
+
+      <p class="text-base md:text-xl text-mg-cream/60 mb-12 max-w-2xl mx-auto leading-relaxed font-light">
+        {t.lead}
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a
+          href="#projects"
+          class="w-full sm:w-auto px-8 py-4 rounded-full bg-mg-cream text-mg-ink font-semibold transition-transform duration-500 hover:scale-105"
+        >
+          {t.ctaProjects}
+        </a>
+        <a
+          href={`${base}${isEn ? '/en/blog/' : '/blog/'}`}
+          class="w-full sm:w-auto px-8 py-4 rounded-full border border-mg-cream/20 text-mg-cream font-semibold hover:border-mg-violet transition-colors duration-300"
+        >
+          {t.ctaBlog}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-32 border-t border-mg-cream/5">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
+        <div class="md:col-span-4">
+          <h2 class="text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-4">{t.aboutLabel}</h2>
+          <p class="text-xl font-light mb-2 tracking-wide">{t.aboutName}</p>
+          <p class="text-sm text-mg-cream/40 uppercase tracking-widest font-semibold">{t.aboutLocation}</p>
+        </div>
+
+        <div class="md:col-span-8">
+          <p class="text-lg md:text-2xl font-light text-mg-cream/80 leading-relaxed mb-8">
+            <strong class="text-mg-cream font-medium">{t.aboutStrong}</strong>
+            {' '}{t.aboutAnd}{' '}
+            <strong class="text-mg-cream font-medium">{t.aboutStrong2}</strong>{t.aboutRest}
+          </p>
+
+          <p class="text-sm md:text-base text-mg-cream/40 leading-relaxed max-w-2xl">
+            {t.aboutPhilosophy}
+          </p>
+
+          <div class="mt-12 flex gap-4">
+            <div class="h-1 w-12 bg-mg-cream rounded-full"></div>
+            <div class="h-1 w-2 bg-mg-violet rounded-full opacity-50"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="py-32 border-t border-mg-cream/5">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-16 text-center md:text-left">
+        {t.projectsLabel}
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {
+          projects.map((project) => (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noreferrer"
+              class="group block relative overflow-hidden glass p-10 md:p-12 rounded-3xl border border-mg-cream/5 hover:border-mg-violet/40 transition-colors duration-500 h-full flex flex-col justify-between"
+            >
+              <div class="relative z-10 mb-12">
+                <p class="text-mg-violet text-xs font-bold tracking-widest uppercase mb-4">{project.role}</p>
+                <h3 class="text-3xl md:text-4xl font-bold tracking-tighter mb-4 group-hover:translate-x-1 transition-transform duration-500">
+                  {project.title}
+                </h3>
+                <p class="text-mg-cream/50 font-light max-w-sm leading-relaxed">{project.description}</p>
+              </div>
+
+              <div class="relative z-10 flex flex-wrap gap-2 mt-auto pt-8 border-t border-mg-cream/10">
+                {project.tech.map((tech) => (
+                  <span class="px-3 py-1 bg-mg-cream/5 border border-mg-cream/10 rounded-full text-[10px] uppercase tracking-widest text-mg-cream/70 font-medium">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech stack -->
+  <section class="py-32">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-16 text-center md:text-left">
+        {t.stackLabel}
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16">
+        {
+          categories.map((cat) => (
+            <div class="flex flex-col">
+              <h3 class="text-sm font-semibold tracking-widest uppercase mb-8 border-b border-mg-cream/10 pb-4">
+                {cat.title}
+              </h3>
+              <ul class="flex flex-col gap-4">
+                {cat.techs.map((tech) => (
+                  <li class="text-sm text-mg-cream/50 font-light hover:text-mg-orchid transition-colors duration-300">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-32">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-5xl md:text-7xl font-bold tracking-tighter mb-8 font-[family-name:var(--font-display)]">
+        {t.contactTitle}<br />
+        <span class="text-mg-cream/40">{t.contactTitle2}</span>
+      </h2>
+
+      <p class="text-lg md:text-xl text-mg-cream/50 font-light mb-12 max-w-xl mx-auto">{t.contactLead}</p>
+
+      <a href="mailto:marco.condoric@gmail.com" class="inline-block relative group">
+        <div
+          class="absolute inset-0 bg-mg-violet rounded-full blur-md opacity-30 group-hover:opacity-50 transition-opacity duration-500"
+        >
+        </div>
+        <div
+          class="relative bg-mg-cream text-mg-ink font-semibold text-lg px-8 py-4 rounded-full flex items-center gap-3 transition-transform duration-500 group-hover:scale-105"
+        >
+          {t.contactCta}
+        </div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<SiteFooter lang={lang} />
