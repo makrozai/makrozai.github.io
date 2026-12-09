@@ -1,17 +1,14 @@
 User-agent: *
 Allow: /
 
-# Ensure AI bots can read the portfolio for GEO (Generative Engine Optimization)
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: PerplexityBot
+# AI crawlers: the site is public and intended to be cited.
+User-agent: GPTBot
 Allow: /
 
 User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
 Allow: /
 
 User-agent: ClaudeBot
@@ -20,7 +17,10 @@ Allow: /
 User-agent: anthropic-ai
 Allow: /
 
-User-agent: GPTBot
+User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://makrozai.github.io/makrozai/sitemap.xml
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://makrozai.github.io/makrozai/sitemap-index.xml
