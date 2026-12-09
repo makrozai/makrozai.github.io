@@ -34,6 +34,46 @@ test('blog index is served as static HTML', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 });
 
+test('blog lists real project articles, not placeholders', async ({ page }) => {
+  await page.goto(`${BASE}/blog/`);
+
+  const cards = page.locator('h2');
+  await expect(cards).toHaveCount(2);
+  await expect(page.getByRole('heading', { name: /Eligiusmc/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /nayra-ui/ })).toBeVisible();
+
+  // The old fictional posts must be gone.
+  await expect(page.getByText(/Integrando DeepSeek/)).toHaveCount(0);
+  await expect(page.getByText(/Futuro del Frontend/)).toHaveCount(0);
+});
+
+test('blog article renders with BlogPosting schema and paired hreflang', async ({ page }) => {
+  await page.goto(`${BASE}/blog/eligiusmc-hexagonal-packets/`);
+
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Eligiusmc');
+
+  const jsonLd = await page.evaluate(() => {
+    const nodes = [...document.querySelectorAll('script[type="application/ld+json"]')];
+    return nodes.map((n) => JSON.parse(n.textContent ?? '{}'));
+  });
+  const posting = jsonLd.find((d) => d['@type'] === 'BlogPosting');
+  expect(posting).toBeTruthy();
+  expect(posting.datePublished).toBe('2026-06-12');
+
+  const enHref = await page
+    .locator('link[rel="alternate"][hreflang="en"]')
+    .getAttribute('href');
+  expect(enHref).toContain('/en/blog/eligiusmc-hexagonal-packets/');
+});
+
+test('Spanish and English blog share the same slug', async ({ page }) => {
+  const es = await page.goto(`${BASE}/blog/nayra-ui-design-system/`);
+  const en = await page.goto(`${BASE}/en/blog/nayra-ui-design-system/`);
+  expect(es?.status()).toBe(200);
+  expect(en?.status()).toBe(200);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
 test('English alternate is reachable', async ({ page }) => {
   const response = await page.goto(`${BASE}/en/`);
   expect(response?.status()).toBe(200);

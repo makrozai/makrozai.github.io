@@ -1,0 +1,74 @@
+---
+title: 'Eligiusmc: hexagonal architecture and network packets in Minecraft plugins'
+description: 'How EligiusHiddenArmor and EligiusNametag use hexagonal architecture, PacketEvents and Redis Pub/Sub to hide armor and nametags at zero performance cost.'
+date: '2026-06-12'
+lang: 'en'
+tags: ['Java 21', 'Hexagonal architecture', 'Minecraft', 'Redis', 'Performance']
+project: 'https://github.com/Eligiusmc/EligiusHiddenArmor'
+projectExtra: 'https://github.com/Eligiusmc/EligiusNametag'
+minutes: 7
+draft: false
+---
+
+# Eligiusmc: hexagonal architecture and network packets in Minecraft plugins
+
+In Minecraft there are two ways to hide a player's armor or change their nametag: spawn physical entities, or rewrite the scoreboard. Both charge a price I was not willing to pay. With EligiusHiddenArmor and EligiusNametag we took a third path: **work at the packet layer** and let the server keep computing everything as usual.
+
+## The real problem
+
+A Paper server with hundreds of players does not fail because of the damage it calculates. It fails because of the extra work we ask for:
+
+- **Physical entities** for nametags or particles: each one costs memory and CPU in the tick loop.
+- **Scoreboards** for text: they rewrite every client's objective list on each change.
+- **ProtocolLib with packet injection**: it works, until an update breaks the API and the plugin stops booting.
+
+Both projects answer the same question: *how much extra work are we asking the server for something the client already knows how to draw?*
+
+## Architecture first: hexagonal
+
+Both plugins use **hexagonal architecture** (ports and adapters). In practice the business logic —which piece gets hidden, which format each rank receives— knows nothing about Bukkit, PacketEvents or Redis.
+
+```
+application/   use cases (toggleArmor, updateNametag)
+domain/       pure rules: pieces, permissions, ranks
+ports/        interfaces the domain requires
+adapters/     Bukkit, PacketEvents, HikariCP, Redis
+```
+
+The concrete benefit is not aesthetic: **I can test the logic without booting a server**. Unit tests run over the pure domain, with adapters replaced by in-memory doubles. A rule like "the elytra is never hidden automatically" lives in the domain and is verified in milliseconds.
+
+## Network layer: PacketEvents instead of entities
+
+**EligiusHiddenArmor** intercepts the player's equipment packets with [PacketEvents](https://modrinth.com/plugin/packetevents) and filters the pieces the user asked to hide (`/eha toggle helmet`, `/eha toggle`).
+
+What matters is what it **does not** do: the server keeps calculating damage, enchantments and attributes normally. Only what each client sees changes. No block updates, no entities spawned or removed.
+
+Two details that took time to get right:
+
+1. **The elytra exception.** Hiding an elytra automatically broke the visual reading of flight, so it is never hidden on its own: if the player shows it, it shows.
+2. **Folia support.** Folia runs multi-threaded per region, so all state mutation goes through thread-safe paths. A plugin written for Paper's single thread fails here in ways that are hard to reproduce.
+
+**EligiusNametag** pushes the idea further: instead of intercepting packets for text, it uses Paper's native `TextDisplay` engine. Zero physical entities, zero ProtocolLib, zero packet injection that breaks on the next update.
+
+## Persistence and cross-server sync
+
+Both plugins share the same data layer:
+
+- **HikariCP** with local SQLite or remote MySQL. The connection pool is tuned for high concurrency: on a proxy network you cannot open a connection per toggle.
+- **Redis Pub/Sub** for real-time sync. You change the nametag in the lobby and the survival server reflects it in under 5 ms, with no polling.
+
+Pub/Sub is what turns two separate plugins into a system. Synchronization is not "query the database every N seconds", it is **publish the change once and let every server apply it immediately**.
+
+## What I learned
+
+Three conclusions I apply to any high-performance system, not just Minecraft:
+
+1. **Work at the cheapest layer.** Drawing on the client will always cost less than creating state on the server.
+2. **Hexagonal architecture pays for itself in maintenance.** Two years of Minecraft updates never touched the business logic.
+3. **Event-driven sync scales; query-driven sync does not.** Redis Pub/Sub was the decision that freed the most performance.
+
+## Resources
+
+- [EligiusHiddenArmor](https://github.com/Eligiusmc/EligiusHiddenArmor) — armor hider built on PacketEvents (MIT, Java 21, 1.21+).
+- [EligiusNametag](https://github.com/Eligiusmc/EligiusNametag) — holographic nametag with the native TextDisplay engine, i18n and a 6-language wiki.
+- [PacketEvents](https://modrinth.com/plugin/packetevents) — cross-platform packet library.

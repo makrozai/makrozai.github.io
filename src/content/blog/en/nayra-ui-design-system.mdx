@@ -1,0 +1,85 @@
+---
+title: 'nayra-ui: building a design system with React 19, Atomic Design and tokens'
+description: 'The engineering decisions behind nayra-ui and nayra-storybook: Atomic Design, BEM + ITCSS, native CSS design tokens, configurable prefix and GitHub Packages publishing.'
+date: '2026-05-22'
+lang: 'en'
+tags: ['Design System', 'React 19', 'Atomic Design', 'TypeScript', 'Accessibility']
+project: 'https://github.com/makrozai/nayra-ui'
+projectExtra: 'https://github.com/makrozai/nayra-storybook'
+minutes: 8
+draft: false
+---
+
+# nayra-ui: building a design system with React 19, Atomic Design and tokens
+
+A design system is not a folder of components. It is a **contract between whoever designs and whoever implements**, and that contract breaks the moment two teams start naming things differently. Nayra UI exists so that does not happen: `nayra-ui` (React 19) and `nayra-storybook` (Vue 3.5) share the same design philosophy while living in two frameworks.
+
+## The underlying problem
+
+Across multi-team products I kept seeing the same pattern:
+
+- The same button with three different corner radii because nobody defined one.
+- Dark themes hand-rolled per squad, with duplicated variables.
+- Components that are *sometimes* accessible: no ARIA roles, no keyboard navigation.
+
+The root cause is that every team re-solved what should have been a single decision. The fix is to push decisions **down the stack**: tokens first, then atoms, then composition.
+
+## Structure: Atomic Design + BEM + ITCSS
+
+Organization follows **Atomic Design**:
+
+| Level | Example | Rule |
+|---|---|---|
+| Atom | `NaButton`, `NaIcon` | No business state, no internal dependencies |
+| Molecule | `NaCounterControls`, `NaFeatureCard` | Composes atoms, single purpose |
+| Organism | `NaHeader`, `NaHeroSection`, `NaInteractiveCounter` | Self-contained reusable section |
+
+CSS follows **BEM + ITCSS**: block-element-modifier naming so specificity never creeps up, and ITCSS to order file layers by scope (variables → utilities → components → objects). The outcome is that **adding a component never rewrites another's styles**.
+
+## The three numbers that make the system
+
+### 1. Configurable prefix
+
+Every CSS class carries a prefix (`Na` by default). A consumer changes it through `nayra.config.json` or `ConfigProvider prefixCls`, and rendering switches from `Na-icon` to `my-app-icon`. This prevents style collisions when two design systems share a page — a real scenario during progressive migrations.
+
+### 2. Design tokens in native CSS
+
+Themes are not JavaScript objects: they are **CSS variables**. Dark mode activates with a single attribute:
+
+```html
+<html data-theme="dark">
+  <!-- Nayra UI automatically adapts all its colors -->
+</html>
+```
+
+No runtime, no flash on load, no hydration. The consumer can override any token without touching the package.
+
+### 3. Accessibility as a requirement, not a review item
+
+WAI-ARIA, semantic roles and keyboard navigation are part of each component's definition. `NaIcon` requires `title` for the accessible name. Accessibility added at the end never ships; accessibility enforced by the API does.
+
+## Packaging and distribution
+
+- **React 19 + strict TypeScript**, built to **ESM + CJS** with type declarations.
+- **Tree-shakeable**: you import only what you use.
+- **GitHub Packages** as the registry (`@makrozai:registry=https://npm.pkg.github.com`), with CI publishing on every release.
+- **Storybook** as living documentation and visual testing, deployed on GitHub Pages.
+
+The detail that cost me most: **the compiled CSS is imported separately** (`import '@makrozai/nayra-ui/style.css'`). It is deliberate —it keeps tree-shaking clean and lets the consumer decide where styles enter— but it must be documented, because the first render without that import looks unstyled.
+
+## Two frameworks, one philosophy
+
+`nayra-ui` covers React 19; `nayra-storybook` is the Vue 3.5 implementation with Composition API and Tailwind CSS v4. They share Atomic Design, tokens and accessibility conventions. Maintaining two implementations costs effort, but it forces the **design contract to be written down rather than implied by a framework**: if a rule survives the trip between React and Vue, it is a real rule.
+
+## What I learned
+
+1. **Tokens before components.** Decide what "spacing", "radius" and "color" mean first; build on top afterwards.
+2. **The prefix is not cosmetic.** It is what lets you coexist with other systems during a migration.
+3. **Accessibility in the API is respected; accessibility on the checklist is not.**
+4. **Documenting the fuzzy edge is part of design.** The loose CSS import looked obvious until someone forgot it.
+
+## Resources
+
+- [nayra-ui](https://github.com/makrozai/nayra-ui) — React 19 library with Atomic Design (MIT).
+- [nayra-storybook](https://github.com/makrozai/nayra-storybook) — Vue 3.5 implementation with Tailwind CSS v4.
+- [Live Storybook](https://makrozai.github.io/nayra-ui/) — interactive documentation.

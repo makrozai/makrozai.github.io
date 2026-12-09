@@ -1,0 +1,74 @@
+---
+title: 'Eligiusmc: arquitectura hexagonal y paquetes de red en plugins de Minecraft'
+description: 'Cómo diseñé EligiusHiddenArmor y EligiusNametag con arquitectura hexagonal, PacketEvents y Redis Pub/Sub para ocultar armaduras y nametags sin coste de rendimiento.'
+date: '2026-06-12'
+lang: 'es'
+tags: ['Java 21', 'Arquitectura hexagonal', 'Minecraft', 'Redis', 'Rendimiento']
+project: 'https://github.com/Eligiusmc/EligiusHiddenArmor'
+projectExtra: 'https://github.com/Eligiusmc/EligiusNametag'
+minutes: 7
+draft: false
+---
+
+# Eligiusmc: arquitectura hexagonal y paquetes de red en plugins de Minecraft
+
+En Minecraft hay dos formas de ocultar la armadura de un jugador o de cambiar su nametag: crear entidades físicas o reescribir el scoreboard. Las dos pagan un precio que no quería pagar. Con EligiusHiddenArmor y EligiusNametag elegimos una tercera vía: **trabajar en la capa de paquetes** y dejar que el servidor siga calculando todo con normalidad.
+
+## El problema real
+
+Un servidor Paper con cientos de jugadores no falla por el daño que calcula. Falla por el trabajo que hacemos de más:
+
+- **Entidades físicas** para nametags o partículas: cada una consume memoria y CPU en el tick loop.
+- **Scoreboards** para texto: reescriben la lista de objetivos de todos los clientes en cada cambio.
+- **ProtocolLib con inyección de paquetes**: funciona, hasta que un update rompe la API y el plugin deja de arrancar.
+
+La pregunta que guía ambos proyectos es la misma: *¿cuánto trabajo extra le estamos pidiendo al servidor para algo que el cliente ya sabe dibujar?*
+
+## La decisión de arquitectura: hexagonal primero
+
+Ambos plugins están escritos con **arquitectura hexagonal** (puertos y adaptadores). En la práctica esto significa que la lógica de negocio —qué pieza se oculta, qué formato lleva cada rango— no sabe nada de Bukkit, ni de PacketEvents, ni de Redis.
+
+```
+application/   casos de uso (toggleArmor, updateNametag)
+domain/       reglas puras: piezas, permisos, rangos
+ports/        interfaces que el dominio exige
+adapters/     Bukkit, PacketEvents, HikariCP, Redis
+```
+
+El beneficio concreto no es estético: **puedo probar la lógica sin arrancar un servidor**. Los tests unitarios corren sobre el dominio puro, y los adaptadores se sustituyen por dobles en memoria. Cuando llega una petición como "el elytra nunca se oculta automáticamente", esa regla vive en el dominio y se prueba en milisegundos.
+
+## Capa de red: PacketEvents en vez de entidades
+
+**EligiusHiddenArmor** intercepta los paquetes de equipo del jugador con [PacketEvents](https://modrinth.com/plugin/packetevents) y filtra las piezas que el usuario pidió ocultar (`/eha toggle helmet`, `/eha toggle`).
+
+Lo importante es lo que **no** hace: el servidor sigue calculando el daño, las encantamientos y los atributos con normalidad. Solo cambia lo que ve cada cliente. No hay actualizaciones de bloque, no hay entidades creadas ni destruidas.
+
+Dos detalles que costaron encontrarlos:
+
+1. **La excepción del elytra.** Ocultar un elytra automáticamente rompía la lectura visual del vuelo. Por eso nunca se oculta solo: si el jugador lo muestra, se muestra.
+2. **Soporte Folia.** Folia ejecuta en múltiples hilos por región, así que toda la mutación de estado pasa por concurrencia segura. Un plugin escrito para el hilo único de Paper falla aquí de formas difíciles de reproducir.
+
+**EligiusNametag** lleva la idea más lejos: en vez de interceptar paquetes para texto, usa el motor nativo de `TextDisplay` de Paper. Cero entidades físicas, cero ProtocolLib, cero inyección de paquetes que se rompa en el siguiente update.
+
+## Persistencia y sincronización entre servidores
+
+Los dos plugins comparten la misma base de datos:
+
+- **HikariCP** con SQLite local o MySQL remoto. El pool de conexiones está configurado para alta concurrencia: en un proxy network no puedes abrir una conexión por toggle.
+- **Redis Pub/Sub** para sincronización en tiempo real. Cambias el nametag en el lobby y el servidor de supervivencia lo refleja en menos de 5 ms, sin polling.
+
+El Pub/Sub es la pieza que convierte dos plugins sueltos en un sistema. La sincronización no es "consultar la base de datos cada N segundos", es **publicar el cambio una vez y que cada servidor lo aplique al instante**.
+
+## Lo que aprendí
+
+Tres conclusiones que aplico a cualquier sistema de alto rendimiento, no solo a Minecraft:
+
+1. **Trabaja en la capa más barata.** Dibujar en el cliente siempre costará menos que crear estado en el servidor.
+2. **La arquitectura hexagonal se paga en el mantenimiento.** Dos años de updates de Minecraft no tocaron la lógica de negocio.
+3. **La sincronización por eventos escala; la sincronización por consulta no.** Redis Pub/Sub fue la decisión que más rendimiento liberó.
+
+## Recursos
+
+- [EligiusHiddenArmor](https://github.com/Eligiusmc/EligiusHiddenArmor) — ocultador de armaduras con PacketEvents (MIT, Java 21, 1.21+).
+- [EligiusNametag](https://github.com/Eligiusmc/EligiusNametag) — nametag holográfico con TextDisplay nativo, i18n y Wiki en 6 idiomas.
+- [PacketEvents](https://modrinth.com/plugin/packetevents) — librería de paquetes multiplataforma.

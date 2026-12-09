@@ -1,0 +1,103 @@
+---
+import { slugOf } from '../../../lib/blog';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (p) => p.data.lang === 'en' && !p.data.draft);
+  return posts.map((post) => ({
+    params: { slug: slugOf(post) },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const base = '/makrozai';
+const site = 'https://makrozai.github.io';
+const blogPath = '/en/blog/';
+
+const formatDate = (iso: string) =>
+  new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date,
+  inLanguage: 'en',
+  author: { '@type': 'Person', name: 'Marco Condori', url: `${site}${base}/en/` },
+  publisher: {
+    '@type': 'Organization',
+    name: 'makrozai',
+    logo: { '@type': 'ImageObject', url: `${site}${base}/favicon.svg` },
+  },
+  mainEntityOfPage: `${site}${base}${blogPath}${slugOf(post)}/`,
+  keywords: post.data.tags.join(', '),
+  articleSection: post.data.tags[0],
+};
+---
+
+<BaseLayout
+  title={`${post.data.title} | makrozai`}
+  description={post.data.description}
+  path={`${blogPath}${slugOf(post)}/`}
+  lang="en"
+  type="article"
+  publishedTime={post.data.date}
+>
+  <SiteHeader lang="en" />
+
+  <main class="flex-grow pt-32 pb-24">
+    <article class="max-w-3xl mx-auto px-6">
+      <p class="text-xs tracking-widest uppercase font-semibold text-mg-cream/35 mb-6">
+        {formatDate(post.data.date)} · {post.data.minutes} min read
+      </p>
+
+      <div class="prose prose-lg max-w-none astro-markdown">
+        <Content />
+      </div>
+
+      <div class="mt-14 pt-8 border-t border-mg-cream/10 flex flex-wrap gap-3">
+        <a
+          href={post.data.project}
+          target="_blank"
+          rel="noreferrer"
+          class="px-5 py-2.5 rounded-full border border-mg-cream/20 text-sm font-semibold text-mg-cream hover:border-mg-violet transition-colors"
+        >
+          View repository
+        </a>
+        {
+          post.data.projectExtra && (
+            <a
+              href={post.data.projectExtra}
+              target="_blank"
+              rel="noreferrer"
+              class="px-5 py-2.5 rounded-full border border-mg-cream/20 text-sm font-semibold text-mg-cream hover:border-mg-violet transition-colors"
+            >
+              Related project
+            </a>
+          )
+        }
+        <a
+          href={`${base}${blogPath}`}
+          class="px-5 py-2.5 rounded-full text-sm font-semibold text-mg-orchid hover:text-mg-violet transition-colors"
+        >
+          Back to articles
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <SiteFooter lang="en" />
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</BaseLayout>
