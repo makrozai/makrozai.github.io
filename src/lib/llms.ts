@@ -14,7 +14,7 @@ export interface LlmsPost {
 }
 
 export const SITE = 'https://makrozai.github.io';
-export const BASE = '/makrozai';
+export const BASE = '';
 
 /** Strip the `<lang>/` prefix Astro's glob loader puts on the entry id. */
 export function slugOf(id: string): string {

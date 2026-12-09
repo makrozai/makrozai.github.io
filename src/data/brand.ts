@@ -96,7 +96,7 @@ export const LOGO_VARIANTS = [
   {
     id: 'isotype',
     name: { es: 'Isotipo', en: 'Isotype' },
-    asset: '/makrozai/nix.svg',
+    asset: '/nix.svg',
     description: {
       es: 'Nix aislado, sin texto. Para favicon, avatar de redes, watermark e iconos de app.',
       en: 'Nix alone, no text. For favicon, social avatars, watermarks and app icons.',
@@ -106,7 +106,7 @@ export const LOGO_VARIANTS = [
   {
     id: 'wordmark',
     name: { es: 'Wordmark', en: 'Wordmark' },
-    asset: '/makrozai/nix.svg',
+    asset: '/nix.svg',
     description: {
       es: 'Solo el nombre "makrozai" en minúsculas con el punto violeta. Para navbar y firmas.',
       en: 'Only the lowercase "makrozai" name with the violet dot. For navbars and signatures.',
@@ -116,7 +116,7 @@ export const LOGO_VARIANTS = [
   {
     id: 'lockup',
     name: { es: 'Logo completo', en: 'Lockup' },
-    asset: '/makrozai/nix.svg',
+    asset: '/nix.svg',
     description: {
       es: 'Isotipo + wordmark en horizontal. Uso principal en navbar, presentaciones y documentos.',
       en: 'Isotype + wordmark horizontally. Primary use in navbars, presentations and documents.',

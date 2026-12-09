@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const BASE = '/makrozai';
+const BASE = '';
 
 test('home renders real HTML with brand identity', async ({ page }) => {
   const response = await page.goto(`${BASE}/`);

@@ -86,6 +86,6 @@ export const SITE = {
   name: 'makrozai',
   owner: 'Marco Condori',
   origin: 'https://makrozai.github.io',
-  base: '/makrozai',
+  base: '',
   tagline: 'Code that thinks ahead.',
 } as const;

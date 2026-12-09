@@ -17,13 +17,13 @@ const {
   description,
   path,
   lang = 'es',
-  image = '/makrozai/og-default.png',
+  image = '/og-default.png',
   type = 'website',
   publishedTime,
 } = Astro.props;
 
 const site = 'https://makrozai.github.io';
-const base = '/makrozai';
+const base = '';
 const canonical = `${site}${base}${path === '/' ? '/' : path}`;
 
 // hreflang alternates: ES at root, EN under /en/

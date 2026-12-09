@@ -9,7 +9,6 @@ import { fileURLToPath } from 'node:url';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://makrozai.github.io',
-  base: '/makrozai',
   output: 'static',
   integrations: [react(), mdx(), sitemap()],
   vite: {

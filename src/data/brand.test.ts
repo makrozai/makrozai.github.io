@@ -54,7 +54,7 @@ describe('brand constants', () => {
     const ids = LOGO_VARIANTS.map((v) => v.id);
     expect(ids).toEqual(['isotype', 'wordmark', 'lockup']);
     for (const v of LOGO_VARIANTS) {
-      expect(v.asset).toMatch(/^\/makrozai\//);
+      expect(v.asset).toMatch(/^\/nix\.svg$/);
       expect(v.minSize).toMatch(/^\d+ px$/);
     }
   });

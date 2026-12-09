@@ -23,4 +23,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://makrozai.github.io/makrozai/sitemap-index.xml
+Sitemap: https://makrozai.github.io/sitemap-index.xml

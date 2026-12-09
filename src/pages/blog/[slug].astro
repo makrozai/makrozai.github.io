@@ -16,7 +16,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const isEn = post.data.lang === 'en';
-const base = '/makrozai';
+const base = '';
 
 const formatDate = (iso: string) =>
   new Date(`${iso}T00:00:00`).toLocaleDateString(isEn ? 'en-US' : 'es-PE', {

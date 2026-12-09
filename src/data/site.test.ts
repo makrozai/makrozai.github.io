@@ -44,7 +44,7 @@ describe('site data integrity', () => {
 
   it('site config points to the GitHub Pages origin and base', () => {
     expect(SITE.origin).toBe('https://makrozai.github.io');
-    expect(SITE.base).toBe('/makrozai');
+    expect(SITE.base).toBe('');
     expect(SITE.tagline).toBe('Code that thinks ahead.');
   });
 
