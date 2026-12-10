@@ -27,14 +27,30 @@ export function BlogCards({ cards, minutesLabel }: BlogCardsProps) {
         <a key={card.href} href={card.href} className="group block">
           <GlassCard
             /*
-             * Same material as the project cards: the kit's neutral grey dark
-             * tint replaced with the brand ink, and a gentler bend curve so a
-             * tall card refracts past its rim.
+             * tinted, not clear: the kit's clear fallback hardcodes
+             * dark:bg-[#282828] — the neutral grey that flashed for a second
+             * before WebGL drew. tinted has an empty fallback, so there is no
+             * grey frame, and the glass takes its colour from the background
+             * we give it instead. The fill is a semi-transparent brand ink so
+             * the surface reads as translucent as the navbar.
              */
+            material="tinted"
             optics={{
               bendCurve: 3.5,
               bendDepth: 0.95,
               dark: { tintColor: '#241238' },
+            }}
+            style={{
+              /*
+               * Same construction as the navbar: a cream-to-violet sheen over
+               * a translucent brand ink. backgroundImage is used rather than
+               * the `background` shorthand because the shorthand would reset
+               * backgroundColor, which is the value GlassLayer reads to tint
+               * the material.
+               */
+              backgroundImage:
+                'linear-gradient(155deg, rgba(255,250,202,0.07) 0%, rgba(255,250,202,0.02) 45%, rgba(179,66,232,0.16) 100%)',
+              backgroundColor: 'rgba(36, 18, 56, 0.72)',
             }}
             className="p-8 text-mg-cream border border-mg-cream/15 hover:border-mg-violet/50 transition-colors duration-500"
           >

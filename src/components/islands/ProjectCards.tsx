@@ -46,17 +46,28 @@ export function ProjectCards({ cards, lang }: ProjectCardsProps) {
         >
           <GlassCard
             /*
-             * The kit's default dark tint is DARK.tintColor = '#282828', a
-             * neutral grey — which is why these cards read grey and do not
-             * share the brand colour. Overriding it with a violet-lifted ink
-             * matches the material the navbar already uses.
-             * bendCurve 3.5 spreads the bend past the ~94px the default
-             * (1-d)^12 falloff allows, so a tall card refracts past its rim.
+             * tinted with an explicit semi-transparent brand fill. The kit's
+             * clear fallback hardcodes dark:bg-[#282828], which is the grey
+             * frame visible before WebGL draws; tinted has an empty fallback,
+             * so first paint is already the brand colour.
              */
+            material="tinted"
             optics={{
               bendCurve: 3.5,
               bendDepth: 0.95,
               dark: { tintColor: '#241238' },
+            }}
+            style={{
+              /*
+               * Same construction as the navbar: a cream-to-violet sheen over
+               * a translucent brand ink. backgroundImage is used rather than
+               * the `background` shorthand because the shorthand would reset
+               * backgroundColor, which is the value GlassLayer reads to tint
+               * the material.
+               */
+              backgroundImage:
+                'linear-gradient(155deg, rgba(255,250,202,0.07) 0%, rgba(255,250,202,0.02) 45%, rgba(179,66,232,0.16) 100%)',
+              backgroundColor: 'rgba(36, 18, 56, 0.72)',
             }}
             className="h-full p-8 md:p-10 text-mg-cream border border-mg-cream/15 hover:border-mg-violet/50 transition-colors duration-500 flex flex-col justify-between"
           >
