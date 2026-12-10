@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  /** The visible heading text. */
+  label: string;
+  /** Phosphor icon name from src/assets/icons. Decorative; Icon sets aria-hidden. */
+  icon?: string;
+  /** Heading level. Indexes use h1, sections use h2. */
+  level?: 'h1' | 'h2';
+  /** Layout only (margin, alignment). Kept out of the base so callers own rhythm. */
+  class?: string;
+}
+
+const { label, icon, level = 'h2', class: layout = 'mb-8' } = Astro.props;
+const Heading = level;
+const VISUAL =
+  'text-xs font-bold tracking-[0.2em] text-mg-violet uppercase border-b border-mg-cream/10 pb-4 flex items-center gap-2';
+---
+
+<Heading class:list={[VISUAL, layout]}>
+  {icon && <Icon name={icon} size={14} />}
+  {label}
+</Heading>

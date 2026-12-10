@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { GlassCard } from '../liquid-glass/glass-card';
+import { Tag } from '../atoms/Tag';
 import arrowUpRight from '../../assets/icons/arrow-up-right.svg?raw';
 
 /**
@@ -45,31 +46,8 @@ export function ProjectCards({ cards, lang }: ProjectCardsProps) {
           transition={{ type: 'spring', stiffness: 320, damping: 28 }}
         >
           <GlassCard
-            /*
-             * tinted with an explicit semi-transparent brand fill. The kit's
-             * clear fallback hardcodes dark:bg-[#282828], which is the grey
-             * frame visible before WebGL draws; tinted has an empty fallback,
-             * so first paint is already the brand colour.
-             */
             material="tinted"
-            optics={{
-              bendCurve: 3.5,
-              bendDepth: 0.95,
-              dark: { tintColor: '#241238' },
-            }}
-            style={{
-              /*
-               * Same construction as the navbar: a cream-to-violet sheen over
-               * a translucent brand ink. backgroundImage is used rather than
-               * the `background` shorthand because the shorthand would reset
-               * backgroundColor, which is the value GlassLayer reads to tint
-               * the material.
-               */
-              backgroundImage:
-                'linear-gradient(155deg, rgba(255,250,202,0.07) 0%, rgba(255,250,202,0.02) 45%, rgba(179,66,232,0.16) 100%)',
-              backgroundColor: 'rgba(36, 18, 56, 0.72)',
-            }}
-            className="h-full p-8 md:p-10 text-mg-cream border border-mg-cream/15 hover:border-mg-violet/50 transition-colors duration-500 flex flex-col justify-between"
+            className="h-full p-8 md:p-10 bg-mg-surface text-mg-cream border border-mg-cream/15 hover:border-mg-violet/50 transition-colors duration-500 flex flex-col justify-between"
           >
             <div className="relative mb-10 pr-10">
               {/* Signals the card leaves the site. Static asset, no user input. */}
@@ -91,12 +69,7 @@ export function ProjectCards({ cards, lang }: ProjectCardsProps) {
 
             <div className="flex flex-wrap gap-2 mt-auto pt-6 border-t border-mg-cream/10">
               {project.tech.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-3 py-1 bg-mg-cream/5 border border-mg-cream/10 rounded-full text-[10px] uppercase tracking-widest text-mg-cream/70 font-medium"
-                >
-                  {tech}
-                </span>
+                <Tag key={tech} label={tech} />
               ))}
               <span className="sr-only">
                 {lang === 'en' ? 'opens in a new tab' : 'se abre en una pestaña nueva'}

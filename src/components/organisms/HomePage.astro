@@ -1,12 +1,13 @@
 ---
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
-import Icon from './Icon.astro';
-import { GlassProvider } from './islands/GlassProvider';
-import { HeroActions } from './islands/HeroActions';
-import { ProjectCards } from './islands/ProjectCards';
-import { ContactCta } from './islands/ContactCta';
-import { PROJECTS, TECH_CATEGORIES } from '../data/site';
+import Icon from '../atoms/Icon.astro';
+import SectionHeading from '../atoms/SectionHeading.astro';
+import { GlassProvider } from '../atoms/GlassProvider';
+import { HeroActions } from '../molecules/HeroActions';
+import { ProjectCards } from '../molecules/ProjectCards';
+import { ContactCta } from '../molecules/ContactCta';
+import { PROJECTS, TECH_CATEGORIES } from '../../data/site';
 
 interface Props {
   lang?: 'es' | 'en';
@@ -185,10 +186,11 @@ const categories = TECH_CATEGORIES.map((c) => ({
     </div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-6">
-      <h2 class="flex items-center justify-center md:justify-start gap-2.5 text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-16">
-        <Icon name="briefcase" size={16} />
-        {t.projectsLabel}
-      </h2>
+      <SectionHeading
+        label={t.projectsLabel}
+        icon="briefcase"
+        class="mb-16 justify-center md:justify-start"
+      />
 
       <ProjectCards
         cards={PROJECTS.map((p) => ({
@@ -209,10 +211,7 @@ const categories = TECH_CATEGORIES.map((c) => ({
     <div class="max-w-7xl mx-auto px-6">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
         <div class="md:col-span-4">
-          <h2 class="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-4">
-            <Icon name="user" size={16} />
-            {t.aboutLabel}
-          </h2>
+          <SectionHeading label={t.aboutLabel} icon="user" class="mb-4" />
           <p class="text-xl font-light mb-2 tracking-wide">{t.aboutName}</p>
           <p class="text-sm text-mg-cream/60 uppercase tracking-widest font-semibold">{t.aboutLocation}</p>
         </div>
@@ -240,10 +239,11 @@ const categories = TECH_CATEGORIES.map((c) => ({
   <!-- Tech stack -->
   <section class="py-32">
     <div class="max-w-7xl mx-auto px-6">
-      <h2 class="flex items-center justify-center md:justify-start gap-2.5 text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-16">
-        <Icon name="stack-simple" size={16} />
-        {t.stackLabel}
-      </h2>
+      <SectionHeading
+        label={t.stackLabel}
+        icon="stack-simple"
+        class="mb-16 justify-center md:justify-start"
+      />
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16">
         {

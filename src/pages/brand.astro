@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SiteHeader from '../components/SiteHeader.astro';
-import SiteFooter from '../components/SiteFooter.astro';
-import Icon from '../components/Icon.astro';
-import { GlassLink } from '../components/islands/GlassLink';
+import SiteHeader from '../components/organisms/SiteHeader.astro';
+import SiteFooter from '../components/organisms/SiteFooter.astro';
+import SectionHeading from '../components/atoms/SectionHeading.astro';
+import { GlassLink } from '../components/atoms/GlassLink';
 import {
   BRAND,
   PALETTE,
@@ -29,7 +29,7 @@ import {
   UsageRules,
   MotionPrinciples,
   MascotCard,
-} from '../components/islands/BrandSections';
+} from '../components/organisms/BrandSections';
 
 const t = {
   es: {
@@ -220,12 +220,7 @@ const spacingScale = [4, 8, 12, 16, 24, 32, 48, 64];
 
       <!-- Identity -->
       <section class="mb-24">
-        <h2
-          class="text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-8 border-b border-mg-cream/10 pb-4 flex items-center gap-2"
-        >
-          <Icon name="user" size={14} />
-          {c.sections.identity}
-        </h2>
+        <SectionHeading label={c.sections.identity} icon="user" />
 
         <dl class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
           <div>
@@ -267,12 +262,7 @@ const spacingScale = [4, 8, 12, 16, 24, 32, 48, 64];
 
       <!-- Voice -->
       <section class="mb-24">
-        <h2
-          class="text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-8 border-b border-mg-cream/10 pb-4 flex items-center gap-2"
-        >
-          <Icon name="brain" size={14} />
-          {c.sections.personality}
-        </h2>
+        <SectionHeading label={c.sections.personality} icon="brain" />
 
         <VoicePrinciples client:visible principles={VOICE.principles[L]} />
 
@@ -293,12 +283,7 @@ const spacingScale = [4, 8, 12, 16, 24, 32, 48, 64];
 
       <!-- Voice examples -->
       <section class="mb-24">
-        <h2
-          class="text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-8 border-b border-mg-cream/10 pb-4 flex items-center gap-2"
-        >
-          <Icon name="pen-nib" size={14} />
-          {c.sections.voiceExamples}
-        </h2>
+        <SectionHeading label={c.sections.voiceExamples} icon="pen-nib" />
 
         <VoiceExamples
           client:visible
@@ -314,12 +299,7 @@ const spacingScale = [4, 8, 12, 16, 24, 32, 48, 64];
 
       <!-- Colour -->
       <section class="mb-24">
-        <h2
-          class="text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-8 border-b border-mg-cream/10 pb-4 flex items-center gap-2"
-        >
-          <Icon name="palette" size={14} />
-          {c.sections.color}
-        </h2>
+        <SectionHeading label={c.sections.color} icon="palette" />
 
         <ColorSwatches
           client:visible
@@ -329,12 +309,7 @@ const spacingScale = [4, 8, 12, 16, 24, 32, 48, 64];
 
       <!-- Typography -->
       <section class="mb-24">
-        <h2
-          class="text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-8 border-b border-mg-cream/10 pb-4 flex items-center gap-2"
-        >
-          <Icon name="text-aa" size={14} />
-          {c.sections.type}
-        </h2>
+        <SectionHeading label={c.sections.type} icon="text-aa" />
 
         <TypographyUsage
           client:visible
@@ -348,12 +323,7 @@ const spacingScale = [4, 8, 12, 16, 24, 32, 48, 64];
 
       <!-- Contrast, typography and spacing -->
       <section class="mb-24">
-        <h2
-          class="text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-8 border-b border-mg-cream/10 pb-4 flex items-center gap-2"
-        >
-          <Icon name="ruler" size={14} />
-          {c.sections.contrast}
-        </h2>
+        <SectionHeading label={c.sections.contrast} icon="ruler" />
 
         <!-- WCAG contrast table -->
         <ContrastTable
@@ -395,12 +365,7 @@ const spacingScale = [4, 8, 12, 16, 24, 32, 48, 64];
 
       <!-- Logo -->
       <section class="mb-24">
-        <h2
-          class="text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-8 border-b border-mg-cream/10 pb-4 flex items-center gap-2"
-        >
-          <Icon name="stamp" size={14} />
-          {c.sections.logo}
-        </h2>
+        <SectionHeading label={c.sections.logo} icon="stamp" />
 
         <LogoVariants
           client:visible
@@ -418,12 +383,7 @@ const spacingScale = [4, 8, 12, 16, 24, 32, 48, 64];
 
       <!-- Construction and visual usage -->
       <section class="mb-24">
-        <h2
-          class="text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-8 border-b border-mg-cream/10 pb-4 flex items-center gap-2"
-        >
-          <Icon name="stack-simple" size={14} />
-          {c.sections.construction}
-        </h2>
+        <SectionHeading label={c.sections.construction} icon="stack-simple" />
 
         <ConstructionUsage
           client:visible
@@ -439,12 +399,7 @@ const spacingScale = [4, 8, 12, 16, 24, 32, 48, 64];
 
       <!-- Usage rules -->
       <section class="mb-24">
-        <h2
-          class="text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-8 border-b border-mg-cream/10 pb-4 flex items-center gap-2"
-        >
-          <Icon name="shield-check" size={14} />
-          {c.sections.usage}
-        </h2>
+        <SectionHeading label={c.sections.usage} icon="shield-check" />
 
         <UsageRules
           client:visible
@@ -457,12 +412,7 @@ const spacingScale = [4, 8, 12, 16, 24, 32, 48, 64];
 
       <!-- Motion -->
       <section class="mb-24">
-        <h2
-          class="text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-8 border-b border-mg-cream/10 pb-4 flex items-center gap-2"
-        >
-          <Icon name="clock" size={14} />
-          {c.sections.motion}
-        </h2>
+        <SectionHeading label={c.sections.motion} icon="clock" />
 
         <p class="text-sm text-mg-cream/65 leading-relaxed mb-6 max-w-3xl">
           {c.motionIntro}
@@ -479,12 +429,7 @@ const spacingScale = [4, 8, 12, 16, 24, 32, 48, 64];
 
       <!-- Mascot -->
       <section>
-        <h2
-          class="text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-8 border-b border-mg-cream/10 pb-4 flex items-center gap-2"
-        >
-          <Icon name="cat" size={14} />
-          {c.sections.mascot}
-        </h2>
+        <SectionHeading label={c.sections.mascot} icon="cat" />
 
         <MascotCard
           client:visible

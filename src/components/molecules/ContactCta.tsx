@@ -1,4 +1,4 @@
-import { GlassLink } from './GlassLink';
+import { GlassLink } from '../atoms/GlassLink';
 
 interface ContactCtaProps {
   label: string;

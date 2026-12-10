@@ -2,9 +2,9 @@
 import { slugOf } from '../../lib/blog';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SiteHeader from '../../components/SiteHeader.astro';
-import SiteFooter from '../../components/SiteFooter.astro';
-import { BlogCards } from '../../components/islands/BlogCards';
+import SiteHeader from '../../components/organisms/SiteHeader.astro';
+import SiteFooter from '../../components/organisms/SiteFooter.astro';
+import { BlogCards } from '../../components/molecules/BlogCards';
 
 const posts = (await getCollection('blog', (p) => p.data.lang === 'es' && !p.data.draft)).sort(
   (a, b) => b.data.date.localeCompare(a.data.date)

@@ -1,4 +1,4 @@
-import { GlassLink } from './GlassLink';
+import { GlassLink } from '../atoms/GlassLink';
 import arrowLeft from '../../assets/icons/arrow-left.svg?raw';
 
 interface Action {

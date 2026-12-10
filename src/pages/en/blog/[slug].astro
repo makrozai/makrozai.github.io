@@ -2,10 +2,10 @@
 import { slugOf } from '../../../lib/blog';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import SiteHeader from '../../../components/SiteHeader.astro';
-import SiteFooter from '../../../components/SiteFooter.astro';
-import Icon from '../../../components/Icon.astro';
-import { ArticleActions } from '../../../components/islands/ArticleActions';
+import SiteHeader from '../../../components/organisms/SiteHeader.astro';
+import SiteFooter from '../../../components/organisms/SiteFooter.astro';
+import Icon from '../../../components/atoms/Icon.astro';
+import { ArticleActions } from '../../../components/molecules/ArticleActions';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', (p) => p.data.lang === 'en' && !p.data.draft);
