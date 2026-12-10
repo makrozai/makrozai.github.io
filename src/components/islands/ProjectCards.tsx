@@ -45,8 +45,15 @@ export function ProjectCards({ cards, lang }: ProjectCardsProps) {
           transition={{ type: 'spring', stiffness: 320, damping: 28 }}
         >
           <GlassCard
-            material="tinted"
-            className="h-full p-8 md:p-10 bg-mg-surface text-mg-cream border border-mg-cream/15 hover:border-mg-violet/50 transition-colors duration-500 flex flex-col justify-between"
+            /*
+             * The kit's default optics use bendCurve 12, whose (1 - d)^12
+             * falloff confines refraction to the literal rim. On a 312px-tall
+             * card that leaves the centre as a flat fill, which is exactly
+             * what read as "not liquid". A gentler curve spreads the bend
+             * across the card; bendDepth raises how far it reaches.
+             */
+            optics={{ bendCurve: 3.5, bendDepth: 0.95 }}
+            className="h-full p-8 md:p-10 text-mg-cream border border-mg-cream/15 hover:border-mg-violet/50 transition-colors duration-500 flex flex-col justify-between"
           >
             <div className="relative mb-10 pr-10">
               {/* Signals the card leaves the site. Static asset, no user input. */}

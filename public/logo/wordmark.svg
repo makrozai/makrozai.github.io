@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120" width="480" height="120">
   <!--
-    Wordmark: lowercase "makrozai" with the trailing dot in brand violet.
-    Rendered with <text> and a geometric-sans fallback stack so it works when
-    loaded through <img> (external fonts are not resolved there).
+    Wordmark: lowercase "makrozai", no trailing dot — brand decision, the
+    violet dot is not part of the wordmark.
+    Rendered with <text> and a geometric-sans fallback stack so it works
+    when loaded through <img> (external fonts are not resolved there).
     Width is 4x the height (480 x 120).
   -->
   <text
@@ -13,5 +14,5 @@
     font-weight="700"
     letter-spacing="-2"
     fill="#fffaca"
-  >makrozai<tspan fill="#b342e8">.</tspan></text>
+  >makrozai</text>
 </svg>

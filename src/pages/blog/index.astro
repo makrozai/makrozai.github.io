@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import { BlogCards } from '../../components/islands/BlogCards';
 
 const posts = (await getCollection('blog', (p) => p.data.lang === 'es' && !p.data.draft)).sort(
   (a, b) => b.data.date.localeCompare(a.data.date)
@@ -27,37 +28,28 @@ const formatDate = (iso: string) =>
 
   <main class="flex-grow pt-32 pb-24">
     <div class="max-w-7xl mx-auto px-6">
-      <h1 class="text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-6">Artículos</h1>
-      <p class="text-2xl md:text-3xl font-light text-mg-cream/70 leading-relaxed mb-16 max-w-2xl">
+      <h1
+        class="text-4xl md:text-6xl font-bold tracking-tighter mb-6 font-[family-name:var(--font-display)]"
+      >
+        Artículos
+      </h1>
+      <p class="text-lg md:text-xl font-light text-mg-cream/60 leading-relaxed mb-16 max-w-2xl">
         Notas de ingeniería tomadas de proyectos reales: arquitectura, rendimiento y sistemas de
         diseño.
       </p>
 
-      <div class="flex flex-col gap-6">
-        {
-          posts.map((post) => (
-            <a
-              href={`/blog/${slugOf(post)}/`}
-              class="group block glass rounded-2xl border border-mg-cream/5 p-8 hover:border-mg-violet/40 transition-colors duration-500 hover:bg-mg-surface/60"
-            >
-              <p class="text-mg-cream/60 text-xs tracking-widest uppercase font-semibold mb-3">
-                {formatDate(post.data.date)} · {post.data.minutes} min
-              </p>
-              <h2 class="text-2xl md:text-3xl font-bold mb-3 group-hover:text-mg-orchid transition-colors duration-300 font-[family-name:var(--font-display)]">
-                {post.data.title}
-              </h2>
-              <p class="text-mg-cream/55 font-light leading-relaxed mb-5">{post.data.description}</p>
-              <div class="flex flex-wrap gap-2">
-                {post.data.tags.map((tag) => (
-                  <span class="px-3 py-1 bg-mg-cream/5 border border-mg-cream/10 rounded-full text-[10px] uppercase tracking-widest text-mg-cream/60">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </a>
-          ))
-        }
-      </div>
+      <BlogCards
+        cards={posts.map((post) => ({
+          title: post.data.title,
+          description: post.data.description,
+          dateLabel: formatDate(post.data.date),
+          minutes: post.data.minutes,
+          tags: post.data.tags,
+          href: `/blog/${slugOf(post)}/`,
+        }))}
+        minutesLabel="min"
+        client:visible
+      />
     </div>
   </main>
 

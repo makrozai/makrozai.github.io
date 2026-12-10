@@ -5,6 +5,7 @@ import Icon from './Icon.astro';
 import { GlassProvider } from './islands/GlassProvider';
 import { HeroActions } from './islands/HeroActions';
 import { ProjectCards } from './islands/ProjectCards';
+import { ContactCta } from './islands/ContactCta';
 import { PROJECTS, TECH_CATEGORIES } from '../data/site';
 
 interface Props {
@@ -20,7 +21,7 @@ const t = isEn
       eyebrow: 'Marco Condori — Full Stack & AI Engineer',
       h1a: 'Scalable systems.',
       h1b: 'Real intelligence.',
-      lead: 'High-performance backend architecture and AI models in production. Built with absolute precision.',
+      lead: 'High-performance backend architecture and AI models in production.',
       ctaProjects: 'Projects',
       ctaBlog: 'Blog',
       metrics: [
@@ -49,7 +50,7 @@ const t = isEn
       eyebrow: 'Marco Condori — Full Stack & AI Engineer',
       h1a: 'Sistemas Escalables.',
       h1b: 'Inteligencia Real.',
-      lead: 'Arquitectura backend de alto rendimiento y modelos de IA en producción. Diseñado con absoluta precisión.',
+      lead: 'Arquitectura backend de alto rendimiento y modelos de IA en producción.',
       ctaProjects: 'Proyectos',
       ctaBlog: 'Artículos',
       metrics: [
@@ -87,7 +88,7 @@ const categories = TECH_CATEGORIES.map((c) => ({
 
 <main class="flex-grow">
   <!-- Hero -->
-  <section class="relative overflow-hidden pt-24 pb-12 md:pt-44 md:pb-28">
+  <section class="relative overflow-hidden pt-32 pb-12 md:pt-44 md:pb-28">
     <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       <div
         class="absolute -top-32 -right-24 w-[55vw] h-[55vw] max-w-[640px] max-h-[640px] rounded-full opacity-30 blur-[130px]"
@@ -164,8 +165,26 @@ const categories = TECH_CATEGORIES.map((c) => ({
   </section>
 
   <!-- Projects -->
-  <section id="projects" class="py-32 border-t border-mg-cream/5">
-    <div class="max-w-7xl mx-auto px-6">
+  <section id="projects" class="relative py-32 border-t border-mg-cream/5">
+    <!--
+      A local glow so the cards have a gradient to refract. Measured: with a
+      flat backdrop behind them the glass renders uniform (interior spread 0);
+      where the backdrop varies the same component renders spread ~24.
+    -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div
+        class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[80vw] h-[70%] max-w-[1040px] rounded-full opacity-30 blur-[130px]"
+        style="background: radial-gradient(circle, #b342e8 0%, transparent 70%)"
+      >
+      </div>
+      <div
+        class="absolute bottom-0 right-[8%] w-[45vw] h-[50%] max-w-[560px] rounded-full opacity-18 blur-[130px]"
+        style="background: radial-gradient(circle, #eb99ff 0%, transparent 70%)"
+      >
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
       <h2 class="flex items-center justify-center md:justify-start gap-2.5 text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-16">
         <Icon name="briefcase" size={16} />
         {t.projectsLabel}
@@ -258,17 +277,7 @@ const categories = TECH_CATEGORIES.map((c) => ({
 
       <p class="text-lg md:text-xl text-mg-cream/50 font-light mb-12 max-w-xl mx-auto">{t.contactLead}</p>
 
-      <a href="mailto:marco.condoric@gmail.com" class="inline-block relative group">
-        <div
-          class="absolute inset-0 bg-mg-violet rounded-full blur-md opacity-30 group-hover:opacity-50 transition-opacity duration-500"
-        >
-        </div>
-        <div
-          class="relative bg-mg-cream text-mg-ink font-semibold text-lg px-8 py-4 rounded-full flex items-center gap-3 transition-transform duration-500 group-hover:scale-105"
-        >
-          {t.contactCta}
-        </div>
-      </a>
+      <ContactCta label={t.contactCta} href="mailto:marco.condoric@gmail.com" client:visible />
     </div>
   </section>
 </main>

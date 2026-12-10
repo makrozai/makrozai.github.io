@@ -114,7 +114,37 @@ const websiteJsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
     <script type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />
   </head>
-  <body class="min-h-screen flex flex-col bg-mg-ink text-mg-cream antialiased">
+  <body class="relative min-h-screen flex flex-col bg-mg-ink text-mg-cream antialiased">
+    <!--
+      Atmosphere for the glass. The LiquidGlass skill is explicit that a glass
+      surface over a flat, empty panel has nothing to bend and reads as a flat
+      pill, so the page carries three soft brand glows spanning the full
+      document height — one anchored per third of the page, so a card is over
+      variation wherever it sits. They continue the radial-violet motif the
+      hero already uses rather than adding a new decoration.
+    -->
+    <div
+      class="absolute inset-0 -z-10 overflow-hidden"
+      aria-hidden="true"
+      style="background: linear-gradient(102deg, rgba(179,66,232,0.13) 0%, rgba(13,10,22,0) 48%, rgba(235,153,255,0.09) 100%), linear-gradient(172deg, rgba(179,66,232,0.11) 0%, rgba(13,10,22,0) 42%, rgba(235,153,255,0.07) 100%);"
+    >
+      <div
+        class="absolute -top-40 -right-32 w-[70vw] h-[60vh] max-w-[820px] rounded-full opacity-30 blur-[110px]"
+        style="background: radial-gradient(circle, #b342e8 0%, transparent 70%)"
+      >
+      </div>
+      <div
+        class="absolute top-[42%] -left-40 w-[60vw] h-[50vh] max-w-[700px] rounded-full opacity-20 blur-[120px]"
+        style="background: radial-gradient(circle, #eb99ff 0%, transparent 70%)"
+      >
+      </div>
+      <div
+        class="absolute bottom-[-10%] right-[-10%] w-[65vw] h-[55vh] max-w-[760px] rounded-full opacity-25 blur-[120px]"
+        style="background: radial-gradient(circle, #b342e8 0%, transparent 70%)"
+      >
+      </div>
+    </div>
+
     <slot />
   </body>
 </html>

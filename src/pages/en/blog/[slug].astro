@@ -5,6 +5,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import Icon from '../../../components/Icon.astro';
+import { ArticleActions } from '../../../components/islands/ArticleActions';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', (p) => p.data.lang === 'en' && !p.data.draft);
@@ -74,34 +75,17 @@ const jsonLd = {
         <Content />
       </div>
 
-      <div class="mt-14 pt-8 border-t border-mg-cream/10 flex flex-wrap gap-3">
-        <a
-          href={post.data.project}
-          target="_blank"
-          rel="noreferrer"
-          class="px-5 py-2.5 rounded-full border border-mg-cream/20 text-sm font-semibold text-mg-cream hover:border-mg-violet transition-colors"
-        >
-          View repository
-        </a>
-        {
-          post.data.projectExtra && (
-            <a
-              href={post.data.projectExtra}
-              target="_blank"
-              rel="noreferrer"
-              class="px-5 py-2.5 rounded-full border border-mg-cream/20 text-sm font-semibold text-mg-cream hover:border-mg-violet transition-colors"
-            >
-              Related project
-            </a>
-          )
-        }
-        <a
-          href={`${base}${blogPath}`}
-          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-mg-orchid hover:text-mg-violet transition-colors"
-        >
-          <Icon name="arrow-left" size={16} />
-          Back to articles
-        </a>
+      <div class="mt-14 pt-8 border-t border-mg-cream/10">
+        <ArticleActions
+          primary={{ label: 'View repository', href: post.data.project, external: true }}
+          secondary={
+            post.data.projectExtra
+              ? { label: 'Related project', href: post.data.projectExtra, external: true }
+              : undefined
+          }
+          back={{ label: 'Back to articles', href: `${base}${blogPath}` }}
+          client:visible
+        />
       </div>
     </article>
   </main>
