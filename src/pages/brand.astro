@@ -378,7 +378,16 @@ const spacingScale = [4, 8, 12, 16, 24, 32, 48, 64];
           minSizeLabel={c.minSize}
         />
 
-        <GlassLink label={c.download} href="/nix.svg" download client:visible />
+        <!--
+          mt-8: the download action follows the variant grid and must not hug
+          the last card. Measured gap was 0px. 32px matches SectionHeading's
+          default mb-8, the section's own heading-to-content rhythm — closer
+          than the 96px mb-24 section break, wider than the grid's 16px gap-4,
+          which reads as "another card" rather than "do something".
+        -->
+        <div class="mt-8">
+          <GlassLink label={c.download} href="/nix.svg" download client:visible />
+        </div>
       </section>
 
       <!-- Construction and visual usage -->
