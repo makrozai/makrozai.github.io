@@ -1,4 +1,5 @@
 import { GlassCard } from '../liquid-glass/glass-card';
+import arrowUpRight from '../../assets/icons/arrow-up-right.svg?raw';
 import type { Project } from '../../data/site';
 
 interface ProjectCardsProps {
@@ -27,7 +28,13 @@ export function ProjectCards({ projects, lang, roleLabel, descriptionLabel }: Pr
             material="tinted"
             className="h-full p-8 md:p-10 bg-mg-surface/70 text-mg-cream border border-mg-cream/10 hover:border-mg-violet/50 transition-colors duration-500 flex flex-col justify-between"
           >
-            <div className="mb-10">
+            <div className="relative mb-10 pr-10">
+              {/* Signals the card leaves the site. Static asset, no user input. */}
+              <span
+                aria-hidden="true"
+                className="absolute top-0 right-0 w-5 h-5 text-mg-cream/40 transition-colors duration-300 group-hover:text-mg-orchid [&>svg]:w-full [&>svg]:h-full"
+                dangerouslySetInnerHTML={{ __html: arrowUpRight }}
+              />
               <p className="text-mg-violet text-xs font-bold tracking-widest uppercase mb-4">
                 {roleLabel(project)}
               </p>
