@@ -118,33 +118,30 @@ const websiteJsonLd = {
     <!--
       Atmosphere for the glass. The LiquidGlass skill is explicit that a glass
       surface over a flat, empty panel has nothing to bend and reads as a flat
-      pill, so the page carries three soft brand glows spanning the full
-      document height — one anchored per third of the page, so a card is over
-      variation wherever it sits. They continue the radial-violet motif the
-      hero already uses rather than adding a new decoration.
+      pill, so the page carries three soft brand glows so a card sits over
+      variation wherever it is.
+
+      They are background layers on this one element, not child divs, and they
+      are positioned and sized in PERCENTAGES. An earlier version anchored
+      children with `top: 42%` (document-relative) but sized them with `h-50vh`
+      (viewport-relative): on a 7282px document that left a 2571px band with no
+      glow at all and pushed the third glow to y=7417 — entirely below the
+      page. The boundary between lit and unlit read as a second background.
+
+      The base linear gradient covers every pixel, so even where two glows do
+      not overlap there is no gap. CSS multi-layer backgrounds are fine here:
+      the cards use `backdrop-filter`, which samples the real composited page,
+      so the kit's first-layer-only canvas limit no longer applies.
     -->
     <div
-      class="absolute inset-0 -z-10 overflow-hidden"
+      class="absolute inset-0 z-0 overflow-hidden"
       aria-hidden="true"
-      style="background: linear-gradient(102deg, rgba(179,66,232,0.13) 0%, rgba(13,10,22,0) 48%, rgba(235,153,255,0.09) 100%), linear-gradient(172deg, rgba(179,66,232,0.11) 0%, rgba(13,10,22,0) 42%, rgba(235,153,255,0.07) 100%);"
+      style="background-image: radial-gradient(ellipse 55% 22% at 85% 6%, rgba(179,66,232,0.16) 0%, rgba(179,66,232,0) 70%), radial-gradient(ellipse 50% 20% at 8% 45%, rgba(235,153,255,0.10) 0%, rgba(235,153,255,0) 70%), radial-gradient(ellipse 60% 24% at 78% 88%, rgba(179,66,232,0.13) 0%, rgba(179,66,232,0) 70%), linear-gradient(135deg, rgba(179,66,232,0.07) 0%, rgba(94,29,137,0.03) 46%, rgba(235,153,255,0.055) 100%);"
     >
-      <div
-        class="absolute -top-40 -right-32 w-[70vw] h-[60vh] max-w-[820px] rounded-full opacity-30 blur-[110px]"
-        style="background: radial-gradient(circle, #b342e8 0%, transparent 70%)"
-      >
-      </div>
-      <div
-        class="absolute top-[42%] -left-40 w-[60vw] h-[50vh] max-w-[700px] rounded-full opacity-20 blur-[120px]"
-        style="background: radial-gradient(circle, #eb99ff 0%, transparent 70%)"
-      >
-      </div>
-      <div
-        class="absolute bottom-[-10%] right-[-10%] w-[65vw] h-[55vh] max-w-[760px] rounded-full opacity-25 blur-[120px]"
-        style="background: radial-gradient(circle, #b342e8 0%, transparent 70%)"
-      >
-      </div>
     </div>
 
-    <slot />
+    <div class="relative z-10 flex flex-col flex-grow">
+      <slot />
+    </div>
   </body>
 </html>

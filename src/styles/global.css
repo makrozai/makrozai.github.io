@@ -1,6 +1,15 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/*
+ * The site is always dark, so the UA must render scrollbars, form controls
+ * and the canvas colour scheme dark too — otherwise a light-mode visitor gets
+ * light chrome around a dark page.
+ */
+:root {
+  color-scheme: dark;
+}
+
 /* ==========================================================================
    makrozai design tokens — brand palette
    Source: brand manual (odd/tasks/makrozai-web-rebrand.md, S2/S6)

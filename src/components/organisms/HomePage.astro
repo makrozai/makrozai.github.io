@@ -166,25 +166,14 @@ const categories = TECH_CATEGORIES.map((c) => ({
   </section>
 
   <!-- Projects -->
-  <section id="projects" class="relative py-32 border-t border-mg-cream/5">
-    <!--
-      A local glow so the cards have a gradient to refract. Measured: with a
-      flat backdrop behind them the glass renders uniform (interior spread 0);
-      where the backdrop varies the same component renders spread ~24.
-    -->
-    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      <div
-        class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[80vw] h-[70%] max-w-[1040px] rounded-full opacity-30 blur-[130px]"
-        style="background: radial-gradient(circle, #b342e8 0%, transparent 70%)"
-      >
-      </div>
-      <div
-        class="absolute bottom-0 right-[8%] w-[45vw] h-[50%] max-w-[560px] rounded-full opacity-18 blur-[130px]"
-        style="background: radial-gradient(circle, #eb99ff 0%, transparent 70%)"
-      >
-      </div>
-    </div>
-
+  <!--
+    No border-t here: a full-bleed hairline reads as a cut that splits the
+    page into two backgrounds, even when the painted background is continuous
+    either side of it (measured 28,18,38 above / 28,18,39 below, the border
+    row itself 39,30,47). Sections separate through py-32 and the
+    SectionHeading label rule instead.
+  -->
+  <section id="projects" class="relative py-32">
     <div class="relative z-10 max-w-7xl mx-auto px-6">
       <SectionHeading
         label={t.projectsLabel}
@@ -207,7 +196,7 @@ const categories = TECH_CATEGORIES.map((c) => ({
   </section>
 
   <!-- About -->
-  <section id="about" class="py-32 border-t border-mg-cream/5">
+  <section id="about" class="py-32">
     <div class="max-w-7xl mx-auto px-6">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
         <div class="md:col-span-4">
