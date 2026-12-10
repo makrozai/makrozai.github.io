@@ -29,7 +29,7 @@ The identity, palette and voice live in the [brand manual](https://makrozai.gith
 | Orchid | `#eb99ff` | Soft accent, links |
 | Violet | `#b342e8` | Brand primary, isotype and CTAs |
 | Medium violet | `#5e1d89` | Depth, borders |
-| Ink | `#250d3a` | Main background |
+| Ink | `#0d0a16` | Main background |
 
 ## Featured work
 
@@ -77,6 +77,6 @@ npx playwright test   # end-to-end (starts the dev server itself)
 [Email](mailto:marco.condoric@gmail.com)
 
 <div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=makrozai&show_icons=true&bg_color=250d3a&title_color=b342e8&text_color=fffaca&icon_color=b342e8&border_color=5e1d89&hide_border=true" alt="makrozai stats" height="170" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=makrozai&layout=compact&bg_color=250d3a&title_color=b342e8&text_color=fffaca&icon_color=b342e8&border_color=5e1d89&hide_border=true" alt="makrozai languages" height="170" />
+  <img src="https://github-readme-stats.vercel.app/api?username=makrozai&show_icons=true&bg_color=0d0a16&title_color=b342e8&text_color=fffaca&icon_color=b342e8&border_color=5e1d89&hide_border=true" alt="makrozai stats" height="170" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=makrozai&layout=compact&bg_color=0d0a16&title_color=b342e8&text_color=fffaca&icon_color=b342e8&border_color=5e1d89&hide_border=true" alt="makrozai languages" height="170" />
 </div>

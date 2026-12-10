@@ -15,7 +15,7 @@ test('home renders real HTML with brand identity', async ({ page }) => {
 
   // Brand colors are applied through the design tokens.
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  expect(bg).toBe('rgb(37, 13, 58)'); // #250d3a
+  expect(bg).toBe('rgb(13, 10, 22)'); // #0d0a16
 });
 
 test('home hydrates the LiquidGlass islands', async ({ page }) => {
@@ -88,7 +88,7 @@ test('brand manual documents palette, logo rules and the mascot', async ({ page 
   await expect(page.getByRole('heading', { level: 1 })).toContainText('makrozai');
 
   // Every official colour is documented with its hex.
-  for (const hex of ['#fffaca', '#eb99ff', '#b342e8', '#5e1d89', '#250d3a']) {
+  for (const hex of ['#fffaca', '#eb99ff', '#b342e8', '#5e1d89', '#0d0a16']) {
     await expect(page.getByText(hex, { exact: true })).toBeVisible();
   }
 

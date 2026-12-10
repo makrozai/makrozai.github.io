@@ -59,7 +59,7 @@ export const PALETTE: Swatch[] = [
   },
   {
     name: { es: 'Tinta', en: 'Ink' },
-    hex: '#250d3a',
+    hex: '#0d0a16',
     role: {
       es: 'Fondo principal de la marca. Donde vive Nix.',
       en: 'Main brand background. Where Nix lives.',
@@ -128,14 +128,14 @@ export const LOGO_VARIANTS = [
 export const USAGE_RULES = {
   correct: {
     es: [
-      'Usar el isotipo sobre fondo Tinta (#250d3a) o Crema (#fffaca).',
+      'Usar el isotipo sobre fondo Tinta (#0d0a16) o Crema (#fffaca).',
       'Respetar un área de respeto igual a la altura de las orejas de Nix alrededor del logo.',
       'Usar la versión negativa (Crema sobre Tinta) cuando el fondo tenga foto o textura.',
       'Mantener la proporción original: nunca estirar, rotar ni recortar el isotipo.',
       'Usar el punto violeta del wordmark como único detalle de color en la firma.',
     ],
     en: [
-      'Use the isotype on Ink (#250d3a) or Cream (#fffaca) backgrounds.',
+      'Use the isotype on Ink (#0d0a16) or Cream (#fffaca) backgrounds.',
       'Keep a clear space equal to the height of Nix’s ears around the logo.',
       'Use the negative version (Cream on Ink) over photos or textured backgrounds.',
       'Keep the original ratio: never stretch, rotate or crop the isotype.',
@@ -229,7 +229,7 @@ export const PERSONA = {
     en: 'Direct clients and freelance projects (next 12 months).',
   },
   mascot: {
-    es: 'Nix: un gato espacial con un diamante en la frente. El diamante representa precisión e inteligencia (IA); el felino, agilidad técnica; la estética mística, la faceta audaz y vanguardista de la marca. Nix vive en el oscuro (#250d3a) y brilla en crema (#fffaca).',
-    en: 'Nix: a space cat with a diamond on its forehead. The diamond stands for precision and intelligence (AI); the feline for technical agility; the mystical aesthetic for the brand’s bold, avant-garde side. Nix lives in the dark (#250d3a) and glows in cream (#fffaca).',
+    es: 'Nix: un gato espacial con un diamante en la frente. El diamante representa precisión e inteligencia (IA); el felino, agilidad técnica; la estética mística, la faceta audaz y vanguardista de la marca. Nix vive en el oscuro (#0d0a16) y brilla en crema (#fffaca).',
+    en: 'Nix: a space cat with a diamond on its forehead. The diamond stands for precision and intelligence (AI); the feline for technical agility; the mystical aesthetic for the brand’s bold, avant-garde side. Nix lives in the dark (#0d0a16) and glows in cream (#fffaca).',
   },
 };

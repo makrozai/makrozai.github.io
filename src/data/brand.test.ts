@@ -11,7 +11,7 @@ describe('brand palette', () => {
       '#eb99ff',
       '#b342e8',
       '#5e1d89',
-      '#250d3a',
+      '#0d0a16',
     ]);
   });
 
@@ -108,7 +108,7 @@ describe('persona', () => {
   });
 
   it('ties the mascot to the official palette', () => {
-    expect(PERSONA.mascot.es).toContain('#250d3a');
+    expect(PERSONA.mascot.es).toContain('#0d0a16');
     expect(PERSONA.mascot.es).toContain('#fffaca');
   });
 });
