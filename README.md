@@ -70,6 +70,32 @@ pnpm test       # vitest unit tests
 npx playwright test   # end-to-end (starts the dev server itself)
 ```
 
+### Architecture
+
+Components follow **Atomic Design**; the LiquidGlass kit is kept apart from
+our own code so it can be upgraded without touching it.
+
+| Folder | Holds | Examples |
+|---|---|---|
+| `src/components/atoms/` | smallest reusable units | `Icon`, `SectionHeading`, `Tag`, `GlassLink` |
+| `src/components/molecules/` | composed from atoms | `ProjectCards`, `BlogCards`, `ArticleActions`, `HeroActions` |
+| `src/components/organisms/` | page sections | `SiteHeader`, `SiteFooter`, `HomePage`, `BrandSections` |
+| `src/components/liquid-glass/` | installed kit — **never edited** | `GlassCard`, `GlassButton`, `GlassLayer` |
+| `src/layouts/` | Astro layouts | `BaseLayout` |
+| `src/data/` | typed content and brand tokens | `site.ts`, `brand.ts` |
+
+Two rules that are easy to break:
+
+1. **Never pass a function as an Astro island prop.** Island props are
+   serialised to JSON, so functions are dropped silently — the server renders
+   fine and the island then empties itself on hydration. Resolve every string
+   on the server and hand the island plain data.
+2. **Only use props the kit documents.** `GlassCard` takes `children`,
+   `material`, `tint`, `blur`, `live`, `className` and `rest`; colour belongs
+   in `className` as a `bg-*` utility. `optics` and inline `style` are not in
+   its published API. `scripts/liquid-measure.mjs` samples composited pixels
+   to check a surface reads as glass rather than a flat fill.
+
 ## Connect
 
 [LinkedIn](https://linkedin.com/in/makrozai) ┬À [Twitch](https://twitch.tv/makrozai) ┬À
