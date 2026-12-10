@@ -40,7 +40,7 @@ const t = isEn
   >
     <a
       href={`${base}${t.home}`}
-      class="flex items-center gap-3 text-2xl font-black tracking-tighter mb-4 md:mb-0 font-[family-name:var(--font-display)] text-mg-cream"
+      class="flex items-center gap-3 min-h-[44px] text-2xl font-black tracking-tighter mb-4 md:mb-0 font-[family-name:var(--font-display)] text-mg-cream"
     >
       <img
         src={`${base}/nix.svg`}
@@ -54,22 +54,42 @@ const t = isEn
     </a>
 
     <div
-      class="flex flex-wrap justify-center items-center gap-x-8 gap-y-4 text-sm font-semibold text-mg-cream/60 tracking-wide uppercase"
+      class="flex flex-wrap justify-center items-center gap-x-6 gap-y-1 text-sm font-semibold text-mg-cream/60 tracking-wide uppercase"
     >
-      <a href={`${base}${t.home}#about`} class="hover:text-mg-cream transition-colors duration-300">{t.about}</a>
-      <a href={`${base}${t.home}#projects`} class="hover:text-mg-cream transition-colors duration-300">{t.projects}</a>
-      <a href={`${base}${t.blogPath}`} class="hover:text-mg-cream transition-colors duration-300">{t.blog}</a>
-      <a href={`${base}${t.brandPath}`} class="hover:text-mg-cream transition-colors duration-300">{t.brand}</a>
+      <a
+        href={`${base}${t.home}#about`}
+        class="flex items-center min-h-[44px] px-1 hover:text-mg-cream transition-colors duration-300"
+      >
+        {t.about}
+      </a>
+      <a
+        href={`${base}${t.home}#projects`}
+        class="flex items-center min-h-[44px] px-1 hover:text-mg-cream transition-colors duration-300"
+      >
+        {t.projects}
+      </a>
+      <a
+        href={`${base}${t.blogPath}`}
+        class="flex items-center min-h-[44px] px-1 hover:text-mg-cream transition-colors duration-300"
+      >
+        {t.blog}
+      </a>
+      <a
+        href={`${base}${t.brandPath}`}
+        class="flex items-center min-h-[44px] px-1 hover:text-mg-cream transition-colors duration-300"
+      >
+        {t.brand}
+      </a>
       <a
         href={`${base}${t.home}#contact`}
-        class="text-mg-orchid hover:text-mg-violet transition-colors duration-300"
+        class="flex items-center min-h-[44px] px-1 text-mg-orchid hover:text-mg-violet transition-colors duration-300"
       >
         {t.contact}
       </a>
       <a
         href={`${base}${t.langPath}`}
         hreflang={isEn ? 'es' : 'en'}
-        class="px-3 py-1 rounded-full border border-mg-cream/20 text-xs text-mg-cream/80 hover:border-mg-violet hover:text-mg-cream transition-colors"
+        class="flex items-center justify-center min-h-[44px] min-w-[44px] px-3 rounded-full border border-mg-cream/20 text-xs text-mg-cream/80 hover:border-mg-violet hover:text-mg-cream transition-colors"
       >
         {t.langLabel}
       </a>

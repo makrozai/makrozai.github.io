@@ -1,0 +1,50 @@
+---
+/**
+ * Inline SVG icon from the Phosphor set.
+ *
+ * The SVGs are copied into src/assets/icons and inlined at build time, so an
+ * icon costs no extra request and inherits `currentColor` from its context.
+ * Decorative by default (aria-hidden); pass `title` only when the icon is the
+ * sole carrier of meaning.
+ */
+interface Props {
+  /** File name without extension, e.g. "briefcase". */
+  name: string;
+  /** Rendered size in px. Defaults to 20. */
+  size?: number;
+  class?: string;
+  /** Accessible name. Omit for decorative icons sitting next to visible text. */
+  title?: string;
+}
+
+const { name, size = 20, class: className = '', title } = Astro.props;
+
+const icons = import.meta.glob('../assets/icons/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+const raw = icons[`../assets/icons/${name}.svg`];
+if (!raw) {
+  throw new Error(`Icon "${name}" not found in src/assets/icons`);
+}
+
+// Drop the source <svg> wrapper; we re-emit it with our own sizing and a11y.
+const inner = raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 256 256"
+  width={size}
+  height={size}
+  fill="currentColor"
+  class={className}
+  aria-hidden={title ? undefined : 'true'}
+  role={title ? 'img' : undefined}
+  focusable="false"
+>
+  {title && <title>{title}</title>}
+  <Fragment set:html={inner} />
+</svg>

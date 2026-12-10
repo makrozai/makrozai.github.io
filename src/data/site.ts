@@ -54,21 +54,30 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export const TECH_CATEGORIES: { title: { es: string; en: string }; techs: string[] }[] = [
+export const TECH_CATEGORIES: {
+  title: { es: string; en: string };
+  techs: string[];
+  /** Phosphor icon in src/assets/icons — instant recognition per category. */
+  icon: string;
+}[] = [
   {
     title: { es: 'Inteligencia Artificial', en: 'Artificial Intelligence' },
+    icon: 'brain',
     techs: ['DeepSeek Models', 'Claude / OpenAI API', 'TensorFlow', 'PyTorch'],
   },
   {
     title: { es: 'Ingeniería Backend', en: 'Backend Engineering' },
+    icon: 'hard-drives',
     techs: ['Node.js (V8)', 'Go (High Concurrency)', 'Java 21 / Spring', 'PostgreSQL / Redis'],
   },
   {
     title: { es: 'Arquitectura Frontend', en: 'Frontend Architecture' },
+    icon: 'monitor',
     techs: ['React 18/19', 'Next.js App Router', 'WebGL / Three.js', 'Framer Motion'],
   },
   {
     title: { es: 'Cloud & DevOps', en: 'Cloud & DevOps' },
+    icon: 'cloud-arrow-up',
     techs: ['Docker Containers', 'AWS Ecosystem', 'Kubernetes', 'CI/CD Pipelines'],
   },
 ];

@@ -4,6 +4,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
+import Icon from '../../../components/Icon.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', (p) => p.data.lang === 'en' && !p.data.draft);
@@ -57,9 +58,16 @@ const jsonLd = {
   <SiteHeader lang="en" />
 
   <main class="flex-grow pt-32 pb-24">
-    <article class="max-w-3xl mx-auto px-6">
-      <p class="text-xs tracking-widest uppercase font-semibold text-mg-cream/60 mb-6">
-        {formatDate(post.data.date)} · {post.data.minutes} min read
+    <article class="max-w-7xl mx-auto px-6">
+      <p class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs tracking-widest uppercase font-semibold text-mg-cream/60 mb-6">
+        <span class="flex items-center gap-1.5">
+          <Icon name="calendar-blank" size={14} />
+          {formatDate(post.data.date)}
+        </span>
+        <span class="flex items-center gap-1.5">
+          <Icon name="clock" size={14} />
+          {post.data.minutes} min read
+        </span>
       </p>
 
       <div class="prose prose-lg max-w-none astro-markdown">
@@ -89,8 +97,9 @@ const jsonLd = {
         }
         <a
           href={`${base}${blogPath}`}
-          class="px-5 py-2.5 rounded-full text-sm font-semibold text-mg-orchid hover:text-mg-violet transition-colors"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-mg-orchid hover:text-mg-violet transition-colors"
         >
+          <Icon name="arrow-left" size={16} />
           Back to articles
         </a>
       </div>

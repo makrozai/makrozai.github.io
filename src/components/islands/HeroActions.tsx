@@ -21,7 +21,12 @@ export function HeroActions({ projectsLabel, blogLabel, blogHref }: HeroActionsP
       >
         {projectsLabel}
       </GlassButton>
-      <GlassButton size="lg" material="clear" tint={0.35} className="text-mg-cream" asChild>
+      <GlassButton
+        size="lg"
+        material="tinted"
+        className="bg-white/10 text-mg-cream hover:bg-white/15"
+        asChild
+      >
         <a href={blogHref}>{blogLabel}</a>
       </GlassButton>
     </div>

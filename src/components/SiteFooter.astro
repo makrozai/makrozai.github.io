@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+
 interface Props {
   lang?: 'es' | 'en';
 }
@@ -7,39 +9,38 @@ const base = '';
 const isEn = lang === 'en';
 const year = new Date().getFullYear();
 
-const links = isEn
-  ? [
-      { label: 'GitHub', href: 'https://github.com/makrozai' },
-      { label: 'LinkedIn', href: 'https://linkedin.com/in/makrozai' },
-      { label: 'Blog', href: `${base}/en/blog/` },
-      { label: 'Brand', href: `${base}/brand/` },
-    ]
-  : [
-      { label: 'GitHub', href: 'https://github.com/makrozai' },
-      { label: 'LinkedIn', href: 'https://linkedin.com/in/makrozai' },
-      { label: 'Blog', href: `${base}/blog/` },
-      { label: 'Marca', href: `${base}/brand/` },
-    ];
+/** Phosphor icon name per link, so the footer scans without reading. */
+const links: { label: string; href: string; icon: string }[] = [
+  { label: 'GitHub', href: 'https://github.com/makrozai', icon: 'github-logo' },
+  { label: 'LinkedIn', href: 'https://linkedin.com/in/makrozai', icon: 'linkedin-logo' },
+  isEn
+    ? { label: 'Blog', href: `${base}/en/blog/`, icon: 'pen-nib' }
+    : { label: 'Blog', href: `${base}/blog/`, icon: 'pen-nib' },
+  isEn
+    ? { label: 'Brand', href: `${base}/brand/`, icon: 'palette' }
+    : { label: 'Marca', href: `${base}/brand/`, icon: 'palette' },
+];
 ---
 
 <footer class="w-full pb-12 pt-8 text-sm border-t border-mg-cream/5">
   <div
-    class="max-w-4xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-mg-cream/60 font-medium tracking-wide"
+    class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-mg-cream/60 font-medium tracking-wide"
   >
     <p>© {year} makrozai. {isEn ? 'All rights reserved.' : 'Todos los derechos reservados.'}</p>
-    <div class="flex gap-8 mt-6 md:mt-0">
+    <nav aria-label={isEn ? 'Footer' : 'Pie de página'} class="flex flex-wrap justify-center gap-x-8 gap-y-4">
       {
         links.map((l) => (
           <a
             href={l.href}
             target={l.href.startsWith('http') ? '_blank' : undefined}
             rel={l.href.startsWith('http') ? 'noreferrer' : undefined}
-            class="hover:text-mg-cream transition-colors"
+            class="inline-flex items-center gap-2 min-h-[44px] px-1 hover:text-mg-cream transition-colors"
           >
+            <Icon name={l.icon} size={16} />
             {l.label}
           </a>
         ))
       }
-    </div>
+    </nav>
   </div>
 </footer>
