@@ -2,8 +2,8 @@
   <img src="public/nix.svg" alt="makrozai isotype" width="96" height="90" />
   <h1>makrozai</h1>
   <p><strong>Code that thinks ahead.</strong></p>
-  <p>Marco Condori ÔÇö Full Stack &amp; AI Engineer</p>
-  <p>Lima, Per├║ (GMT-5) ┬À <a href="https://makrozai.github.io/">makrozai.github.io</a></p>
+  <p>Marco Condori — Full Stack &amp; AI Engineer</p>
+  <p>Lima, Perú (GMT-5) · <a href="https://makrozai.github.io/">makrozai.github.io</a></p>
 </div>
 
 ---
@@ -14,10 +14,10 @@ I build **scalable web architectures** and put **AI models into production**. Ei
 full stack and frontend work, with a design-systems habit: I like infrastructure that makes
 teams faster instead of louder.
 
-- **AI &amp; LLM engineering** ÔÇö Claude, DeepSeek and OpenCode wired into real products, not demos.
-- **Developer experience** ÔÇö design systems and tooling used across multiple products.
-- **Architecture** ÔÇö React/Next.js and Vue/Nuxt frontends on Go, Java 21 and Node backends.
-- **Education** ÔÇö completing my Systems &amp; Informatics Engineering degree.
+- **AI & LLM engineering** — Claude, DeepSeek and OpenCode wired into real products, not demos.
+- **Developer experience** — design systems and tooling used across multiple products.
+- **Architecture** — React/Next.js and Vue/Nuxt frontends on Go, Java 21 and Node backends.
+- **Education** — completing my Systems & Informatics Engineering degree.
 
 ## Brand
 
@@ -33,23 +33,23 @@ The identity, palette and voice live in the [brand manual](https://makrozai.gith
 
 ## Featured work
 
-### ÔÜö´©Å Eligiusmc ÔÇö Minecraft, Java 21
+### ⚔️ Eligiusmc — Minecraft, Java 21
 
 Founder and lead developer. High-performance plugins on hexagonal architecture.
 
-- **[EligiusHiddenArmor](https://github.com/Eligiusmc/EligiusHiddenArmor)** ÔÇö visual armor hider via PacketEvents, Redis Pub/Sub sync, zero server lag. MIT.
-- **[EligiusNametag](https://github.com/Eligiusmc/EligiusNametag)** ÔÇö holographic nametags on Paper's native TextDisplay, cross-server Redis sync, MiniMessage, i18n in 6 languages. MIT.
+- **[EligiusHiddenArmor](https://github.com/Eligiusmc/EligiusHiddenArmor)** — visual armor hider via PacketEvents, Redis Pub/Sub sync, zero server lag. MIT.
+- **[EligiusNametag](https://github.com/Eligiusmc/EligiusNametag)** — holographic nametags on Paper's native TextDisplay, cross-server Redis sync, MiniMessage, i18n in 6 languages. MIT.
 
-### ­ƒÄ¿ Design systems
+### 🎨 Design systems
 
-- **[nayra-ui](https://github.com/makrozai/nayra-ui)** ÔÇö React 19 component library: Atomic Design, BEM + ITCSS, native CSS design tokens, WAI-ARIA, tree-shakeable. MIT.
-- **[nayra-storybook](https://github.com/makrozai/nayra-storybook)** ÔÇö the same system on Vue 3.5 with Tailwind CSS v4. MIT.
+- **[nayra-ui](https://github.com/makrozai/nayra-ui)** — React 19 component library: Atomic Design, BEM + ITCSS, native CSS design tokens, WAI-ARIA, tree-shakeable. MIT.
+- **[nayra-storybook](https://github.com/makrozai/nayra-storybook)** — the same system on Vue 3.5 with Tailwind CSS v4. MIT.
 
-### ÔÜÖ´©Å Open source &amp; boilerplates
+### ⚙️ Open source & boilerplates
 
-- **[asana-gitlab-bridge](https://github.com/makrozai/asana-gitlab-bridge)** ÔÇö real-time bidirectional sync between GitLab and Asana.
-- **[gobaserest](https://github.com/makrozai/gobaserest)** ÔÇö lightweight, high-concurrency REST API boilerplate in Go.
-- **[next-example-cognito](https://github.com/makrozai/next-example-cognito)** ÔÇö Next.js + AWS Cognito + Redux.
+- **[asana-gitlab-bridge](https://github.com/makrozai/asana-gitlab-bridge)** — real-time bidirectional sync between GitLab and Asana.
+- **[gobaserest](https://github.com/makrozai/gobaserest)** — lightweight, high-concurrency REST API boilerplate in Go.
+- **[next-example-cognito](https://github.com/makrozai/next-example-cognito)** — Next.js + AWS Cognito + Redux.
 
 ## Writing
 
@@ -64,7 +64,7 @@ Source of the personal site: **Astro** static build deployed to GitHub Pages.
 
 ```bash
 pnpm install
-pnpm dev        # astro dev  ÔåÆ http://localhost:4321/
+pnpm dev        # astro dev  → http://localhost:4321/
 pnpm build      # astro check && astro build
 pnpm test       # vitest unit tests
 npx playwright test   # end-to-end (starts the dev server itself)
@@ -98,8 +98,8 @@ Two rules that are easy to break:
 
 ## Connect
 
-[LinkedIn](https://linkedin.com/in/makrozai) ┬À [Twitch](https://twitch.tv/makrozai) ┬À
-[Kick](https://kick.com/makrozai) ┬À [Discord](https://discord.gg/8NAW2M7KGq) ┬À
+[LinkedIn](https://linkedin.com/in/makrozai) · [Twitch](https://twitch.tv/makrozai) ·
+[Kick](https://kick.com/makrozai) · [Discord](https://discord.gg/8NAW2M7KGq) ·
 [Email](mailto:marco.condoric@gmail.com)
 
 <div align="center">
