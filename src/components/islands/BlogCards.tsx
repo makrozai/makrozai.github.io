@@ -27,11 +27,15 @@ export function BlogCards({ cards, minutesLabel }: BlogCardsProps) {
         <a key={card.href} href={card.href} className="group block">
           <GlassCard
             /*
-             * Same material as the project cards: clear with a gentler bend
-             * curve, so the rim refracts across a card whose height is well
-             * beyond the default ~94px falloff.
+             * Same material as the project cards: the kit's neutral grey dark
+             * tint replaced with the brand ink, and a gentler bend curve so a
+             * tall card refracts past its rim.
              */
-            optics={{ bendCurve: 3.5, bendDepth: 0.95 }}
+            optics={{
+              bendCurve: 3.5,
+              bendDepth: 0.95,
+              dark: { tintColor: '#241238' },
+            }}
             className="p-8 text-mg-cream border border-mg-cream/15 hover:border-mg-violet/50 transition-colors duration-500"
           >
             <p className="text-mg-cream/60 text-xs tracking-widest uppercase font-semibold mb-3">

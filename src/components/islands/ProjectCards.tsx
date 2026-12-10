@@ -46,13 +46,18 @@ export function ProjectCards({ cards, lang }: ProjectCardsProps) {
         >
           <GlassCard
             /*
-             * The kit's default optics use bendCurve 12, whose (1 - d)^12
-             * falloff confines refraction to the literal rim. On a 312px-tall
-             * card that leaves the centre as a flat fill, which is exactly
-             * what read as "not liquid". A gentler curve spreads the bend
-             * across the card; bendDepth raises how far it reaches.
+             * The kit's default dark tint is DARK.tintColor = '#282828', a
+             * neutral grey — which is why these cards read grey and do not
+             * share the brand colour. Overriding it with a violet-lifted ink
+             * matches the material the navbar already uses.
+             * bendCurve 3.5 spreads the bend past the ~94px the default
+             * (1-d)^12 falloff allows, so a tall card refracts past its rim.
              */
-            optics={{ bendCurve: 3.5, bendDepth: 0.95 }}
+            optics={{
+              bendCurve: 3.5,
+              bendDepth: 0.95,
+              dark: { tintColor: '#241238' },
+            }}
             className="h-full p-8 md:p-10 text-mg-cream border border-mg-cream/15 hover:border-mg-violet/50 transition-colors duration-500 flex flex-col justify-between"
           >
             <div className="relative mb-10 pr-10">
