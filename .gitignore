@@ -19,6 +19,9 @@ dist-ssr
 playwright-report/
 test-results/
 
+# Agent tooling
+.atl/.skill-registry.cache.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
