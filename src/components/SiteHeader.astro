@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+
 interface Props {
   lang?: 'es' | 'en';
 }
@@ -18,6 +20,9 @@ const t = isEn
       brandPath: '/brand/',
       langLabel: 'ES',
       langPath: '/',
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
+      menuLabel: 'Main menu',
     }
   : {
       about: 'Acerca',
@@ -30,62 +35,52 @@ const t = isEn
       brandPath: '/brand/',
       langLabel: 'EN',
       langPath: '/en/',
+      openMenu: 'Abrir menú',
+      closeMenu: 'Cerrar menú',
+      menuLabel: 'Menú principal',
     };
+
+/** Icon per link — the overlay scans without reading, and it matches the site set. */
+const items = [
+  { label: t.about, href: `${base}${t.home}#about`, icon: 'user' },
+  { label: t.projects, href: `${base}${t.home}#projects`, icon: 'briefcase' },
+  { label: t.blog, href: `${base}${t.blogPath}`, icon: 'pen-nib' },
+  { label: t.brand, href: `${base}${t.brandPath}`, icon: 'palette' },
+  { label: t.contact, href: `${base}${t.home}#contact`, icon: 'envelope-simple', accent: true },
+];
 ---
 
 <header class="fixed top-0 left-0 right-0 z-50 px-4 md:px-8 py-6">
   <nav
     aria-label="Main"
-    class="max-w-7xl mx-auto glass rounded-2xl md:rounded-full px-6 py-4 flex flex-col md:flex-row items-center justify-between shadow-2xl shadow-black/50"
+    class="max-w-7xl mx-auto glass rounded-2xl md:rounded-full px-6 py-3 md:py-4 flex items-center justify-between shadow-2xl shadow-black/50"
   >
     <a
       href={`${base}${t.home}`}
-      class="flex items-center gap-3 min-h-[44px] text-2xl font-black tracking-tighter mb-4 md:mb-0 font-[family-name:var(--font-display)] text-mg-cream"
+      class="flex items-center gap-3 min-h-[44px] text-2xl font-black tracking-tighter font-[family-name:var(--font-display)] text-mg-cream"
     >
-      <img
-        src={`${base}/nix.svg`}
-        alt=""
-        width="34"
-        height="32"
-        class="shrink-0"
-        aria-hidden="true"
-      />
+      <img src={`${base}/nix.svg`} alt="" width="34" height="32" class="shrink-0" aria-hidden="true" />
       makrozai<span class="text-mg-violet">.</span>
     </a>
 
+    <!-- Desktop: inline links -->
     <div
-      class="flex flex-wrap justify-center items-center gap-x-6 gap-y-1 text-sm font-semibold text-mg-cream/60 tracking-wide uppercase"
+      class="hidden md:flex items-center gap-x-6 text-sm font-semibold text-mg-cream/60 tracking-wide uppercase"
     >
-      <a
-        href={`${base}${t.home}#about`}
-        class="flex items-center min-h-[44px] px-1 hover:text-mg-cream transition-colors duration-300"
-      >
-        {t.about}
-      </a>
-      <a
-        href={`${base}${t.home}#projects`}
-        class="flex items-center min-h-[44px] px-1 hover:text-mg-cream transition-colors duration-300"
-      >
-        {t.projects}
-      </a>
-      <a
-        href={`${base}${t.blogPath}`}
-        class="flex items-center min-h-[44px] px-1 hover:text-mg-cream transition-colors duration-300"
-      >
-        {t.blog}
-      </a>
-      <a
-        href={`${base}${t.brandPath}`}
-        class="flex items-center min-h-[44px] px-1 hover:text-mg-cream transition-colors duration-300"
-      >
-        {t.brand}
-      </a>
-      <a
-        href={`${base}${t.home}#contact`}
-        class="flex items-center min-h-[44px] px-1 text-mg-orchid hover:text-mg-violet transition-colors duration-300"
-      >
-        {t.contact}
-      </a>
+      {
+        items.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'flex items-center gap-2 min-h-[44px] px-1 transition-colors duration-300',
+              item.accent ? 'text-mg-orchid hover:text-mg-violet' : 'hover:text-mg-cream',
+            ]}
+          >
+            <Icon name={item.icon} size={16} />
+            {item.label}
+          </a>
+        ))
+      }
       <a
         href={`${base}${t.langPath}`}
         hreflang={isEn ? 'es' : 'en'}
@@ -94,5 +89,98 @@ const t = isEn
         {t.langLabel}
       </a>
     </div>
+
+    <!-- Mobile: hamburger -->
+    <button
+      type="button"
+      id="mg-menu-open"
+      aria-expanded="false"
+      aria-controls="mg-menu"
+      class="md:hidden flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full border border-mg-cream/20 text-mg-cream hover:border-mg-violet transition-colors"
+    >
+      <span class="sr-only">{t.openMenu}</span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
   </nav>
 </header>
+
+<!--
+  Full-screen overlay for small screens. The backdrop is near-opaque and
+  heavily blurred on purpose: at 7% opacity the old bar let the page text
+  through and the nav read as part of the content behind it.
+-->
+<div
+  id="mg-menu"
+  class="fixed inset-0 z-[60] hidden md:hidden"
+  style="background: rgba(13, 10, 22, 0.86); backdrop-filter: blur(28px) saturate(140%); -webkit-backdrop-filter: blur(28px) saturate(140%);"
+  hidden
+>
+  <div class="flex flex-col h-full px-6 py-6">
+    <div class="flex items-center justify-between">
+      <a href={`${base}${t.home}`} class="flex items-center gap-3 min-h-[44px] text-2xl font-black tracking-tighter font-[family-name:var(--font-display)]">
+        <img src={`${base}/nix.svg`} alt="" width="30" height="28" class="shrink-0" aria-hidden="true" />
+        makrozai<span class="text-mg-violet">.</span>
+      </a>
+      <button
+        type="button"
+        id="mg-menu-close"
+        class="flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full border border-mg-cream/20 text-mg-cream hover:border-mg-violet transition-colors"
+      >
+        <span class="sr-only">{t.closeMenu}</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav aria-label={t.menuLabel} class="flex flex-col justify-center gap-2 flex-grow">
+      {
+        items.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'flex items-center gap-4 min-h-[56px] px-4 rounded-2xl text-2xl font-semibold tracking-tight transition-colors duration-200',
+              item.accent ? 'text-mg-orchid' : 'text-mg-cream hover:bg-mg-cream/5',
+            ]}
+          >
+            <Icon name={item.icon} size={24} />
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a
+      href={`${base}${t.langPath}`}
+      hreflang={isEn ? 'es' : 'en'}
+      class="flex items-center justify-center min-h-[48px] rounded-full border border-mg-cream/20 text-sm font-semibold text-mg-cream/80 hover:border-mg-violet transition-colors"
+    >
+      {t.langLabel}
+    </a>
+  </div>
+</div>
+
+<script>
+  const open = document.getElementById('mg-menu-open');
+  const close = document.getElementById('mg-menu-close');
+  const menu = document.getElementById('mg-menu') as HTMLElement | null;
+
+  const setOpen = (next: boolean) => {
+    if (!menu || !open) return;
+    menu.hidden = !next;
+    menu.classList.toggle('hidden', !next);
+    open.setAttribute('aria-expanded', String(next));
+    document.documentElement.style.overflow = next ? 'hidden' : '';
+    if (next) close?.focus();
+    else open.focus();
+  };
+
+  open?.addEventListener('click', () => setOpen(true));
+  close?.addEventListener('click', () => setOpen(false));
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu && !menu.hidden) setOpen(false);
+  });
+</script>
