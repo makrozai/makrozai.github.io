@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Icon from '../components/Icon.astro';
+import { GlassLink } from '../components/islands/GlassLink';
 import {
   BRAND,
   PALETTE,
@@ -412,13 +413,7 @@ const spacingScale = [4, 8, 12, 16, 24, 32, 48, 64];
           minSizeLabel={c.minSize}
         />
 
-        <a
-          href="/nix.svg"
-          download
-          class="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-full bg-mg-cream text-mg-ink font-semibold text-sm hover:bg-white transition-colors"
-        >
-          {c.download}
-        </a>
+        <GlassLink label={c.download} href="/nix.svg" download client:visible />
       </section>
 
       <!-- Construction and visual usage -->

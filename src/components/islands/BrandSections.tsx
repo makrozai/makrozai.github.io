@@ -28,7 +28,12 @@ export function VoicePrinciples({ principles }: { principles: VoicePrinciple[] }
         <GlassCard
           key={p.title}
           material="tinted"
-          className="rounded-2xl p-6 border border-mg-cream/5 bg-mg-surface"
+        style={{
+                backgroundImage:
+                  'linear-gradient(155deg, rgba(255,250,202,0.07) 0%, rgba(255,250,202,0.02) 45%, rgba(179,66,232,0.16) 100%)',
+                backgroundColor: 'rgba(36, 18, 56, 0.72)',
+              }}
+          className="rounded-2xl p-6 border border-mg-cream/5"
         >
           <h3 className="font-bold text-lg mb-2 font-[family-name:var(--font-display)]">{p.title}</h3>
           <p className="text-sm text-mg-cream/55 leading-relaxed">{p.text}</p>
@@ -59,7 +64,12 @@ export function VoiceExamples({
         <GlassCard
           key={ex.topic}
           material="tinted"
-          className="rounded-2xl p-6 border border-mg-cream/5 flex flex-col gap-3 bg-mg-surface"
+        style={{
+                backgroundImage:
+                  'linear-gradient(155deg, rgba(255,250,202,0.07) 0%, rgba(255,250,202,0.02) 45%, rgba(179,66,232,0.16) 100%)',
+                backgroundColor: 'rgba(36, 18, 56, 0.72)',
+              }}
+          className="rounded-2xl p-6 border border-mg-cream/5 flex flex-col gap-3"
         >
           <h3 className="text-[11px] uppercase tracking-widest text-mg-orchid font-semibold">
             {ex.topic}
@@ -101,7 +111,12 @@ export function ColorSwatches({ swatches }: { swatches: SwatchCard[] }) {
         <GlassCard
           key={s.hex}
           material="tinted"
-          className="rounded-2xl overflow-hidden border border-mg-cream/5 bg-mg-surface"
+        style={{
+                backgroundImage:
+                  'linear-gradient(155deg, rgba(255,250,202,0.07) 0%, rgba(255,250,202,0.02) 45%, rgba(179,66,232,0.16) 100%)',
+                backgroundColor: 'rgba(36, 18, 56, 0.72)',
+              }}
+          className="rounded-2xl overflow-hidden border border-mg-cream/5"
         >
           <div className="h-24 w-full" style={{ background: s.hex }} aria-hidden="true" />
           <div className="p-5">
@@ -130,7 +145,12 @@ export function TypographyUsage({ fonts }: { fonts: FontSpec[] }) {
         <GlassCard
           key={f.name}
           material="tinted"
-          className="rounded-2xl p-6 border border-mg-cream/5 flex flex-col md:flex-row md:items-center gap-4 bg-mg-surface"
+        style={{
+                backgroundImage:
+                  'linear-gradient(155deg, rgba(255,250,202,0.07) 0%, rgba(255,250,202,0.02) 45%, rgba(179,66,232,0.16) 100%)',
+                backgroundColor: 'rgba(36, 18, 56, 0.72)',
+              }}
+          className="rounded-2xl p-6 border border-mg-cream/5 flex flex-col md:flex-row md:items-center gap-4"
         >
           <div className="md:w-56 shrink-0">
             <p className="text-[11px] uppercase tracking-widest text-mg-cream/60 font-semibold mb-1">
@@ -169,7 +189,12 @@ export function ContrastTable({
       </h3>
       <GlassCard
         material="tinted"
-        className="rounded-2xl border border-mg-cream/5 overflow-hidden mb-4 bg-mg-surface"
+      style={{
+                backgroundImage:
+                  'linear-gradient(155deg, rgba(255,250,202,0.07) 0%, rgba(255,250,202,0.02) 45%, rgba(179,66,232,0.16) 100%)',
+                backgroundColor: 'rgba(36, 18, 56, 0.72)',
+              }}
+        className="rounded-2xl border border-mg-cream/5 overflow-hidden mb-4"
       >
         <div className="overflow-x-auto">
           <table className="w-full text-sm min-w-[560px]">
@@ -261,7 +286,12 @@ export function TypeSpecimens({
       </h3>
       <GlassCard
         material="tinted"
-        className="rounded-2xl border border-mg-cream/5 p-6 flex flex-col gap-8 bg-mg-surface"
+      style={{
+                backgroundImage:
+                  'linear-gradient(155deg, rgba(255,250,202,0.07) 0%, rgba(255,250,202,0.02) 45%, rgba(179,66,232,0.16) 100%)',
+                backgroundColor: 'rgba(36, 18, 56, 0.72)',
+              }}
+        className="rounded-2xl border border-mg-cream/5 p-6 flex flex-col gap-8"
       >
         {groups.map((group) => (
           <div key={group.label}>
@@ -291,7 +321,15 @@ export function TypeSpecimens({
       <h3 className="text-[11px] uppercase tracking-widest text-mg-cream/60 font-semibold mt-10 mb-4">
         {spacingTitle}
       </h3>
-      <GlassCard material="tinted" className="rounded-2xl border border-mg-cream/5 p-6 bg-mg-surface">
+      <GlassCard
+        material="tinted"
+        style={{
+          backgroundImage:
+            'linear-gradient(155deg, rgba(255,250,202,0.07) 0%, rgba(255,250,202,0.02) 45%, rgba(179,66,232,0.16) 100%)',
+          backgroundColor: 'rgba(36, 18, 56, 0.72)',
+        }}
+        className="rounded-2xl border border-mg-cream/5 p-6"
+      >
         <p className="text-sm text-mg-cream/65 leading-relaxed mb-5">{spacingNote}</p>
         <div className="flex flex-col gap-3">
           {spacing.map((n) => (
@@ -332,7 +370,12 @@ export function LogoVariants({
         <GlassCard
           key={v.asset}
           material="tinted"
-          className="rounded-2xl border border-mg-cream/5 overflow-hidden flex flex-col bg-mg-surface"
+        style={{
+                backgroundImage:
+                  'linear-gradient(155deg, rgba(255,250,202,0.07) 0%, rgba(255,250,202,0.02) 45%, rgba(179,66,232,0.16) 100%)',
+                backgroundColor: 'rgba(36, 18, 56, 0.72)',
+              }}
+          className="rounded-2xl border border-mg-cream/5 overflow-hidden flex flex-col"
         >
           <div className="h-40 flex items-center justify-center bg-mg-ink border-b border-mg-cream/5">
             <img
@@ -384,7 +427,12 @@ export function ConstructionUsage({
       {/* Clear space */}
       <GlassCard
         material="tinted"
-        className="rounded-2xl border border-mg-cream/5 p-6 mb-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-mg-surface"
+      style={{
+                backgroundImage:
+                  'linear-gradient(155deg, rgba(255,250,202,0.07) 0%, rgba(255,250,202,0.02) 45%, rgba(179,66,232,0.16) 100%)',
+                backgroundColor: 'rgba(36, 18, 56, 0.72)',
+              }}
+        className="rounded-2xl border border-mg-cream/5 p-6 mb-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-center"
       >
         <img
           src="/logo/construction.svg"
@@ -403,7 +451,12 @@ export function ConstructionUsage({
       {/* Minimum size */}
       <GlassCard
         material="tinted"
-        className="rounded-2xl border border-mg-cream/5 p-6 mb-6 flex flex-col sm:flex-row items-start sm:items-center gap-6 bg-mg-surface"
+      style={{
+                backgroundImage:
+                  'linear-gradient(155deg, rgba(255,250,202,0.07) 0%, rgba(255,250,202,0.02) 45%, rgba(179,66,232,0.16) 100%)',
+                backgroundColor: 'rgba(36, 18, 56, 0.72)',
+              }}
+        className="rounded-2xl border border-mg-cream/5 p-6 mb-6 flex flex-col sm:flex-row items-start sm:items-center gap-6"
       >
         <div className="shrink-0 bg-mg-ink rounded-xl border border-mg-cream/10 px-5 py-4 flex items-center justify-center">
           <img src="/logo/isotype.svg" alt="" width="34" height="32" className="h-8 w-auto" />
@@ -426,7 +479,12 @@ export function ConstructionUsage({
           <GlassCard
             key={tile.label}
             material="tinted"
-            className="rounded-2xl border border-mg-cream/5 overflow-hidden flex flex-col bg-mg-surface"
+          style={{
+                backgroundImage:
+                  'linear-gradient(155deg, rgba(255,250,202,0.07) 0%, rgba(255,250,202,0.02) 45%, rgba(179,66,232,0.16) 100%)',
+                backgroundColor: 'rgba(36, 18, 56, 0.72)',
+              }}
+            className="rounded-2xl border border-mg-cream/5 overflow-hidden flex flex-col"
           >
             <div className={`h-32 flex items-center justify-center ${tile.bg}`}>
               <img
@@ -468,7 +526,12 @@ export function UsageRules({
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
       <GlassCard
         material="tinted"
-        className="rounded-2xl p-6 border border-mg-cream/5 bg-mg-surface"
+      style={{
+                backgroundImage:
+                  'linear-gradient(155deg, rgba(255,250,202,0.07) 0%, rgba(255,250,202,0.02) 45%, rgba(179,66,232,0.16) 100%)',
+                backgroundColor: 'rgba(36, 18, 56, 0.72)',
+              }}
+        className="rounded-2xl p-6 border border-mg-cream/5"
       >
         <h3 className="font-bold mb-4 text-mg-orchid flex items-center gap-2">
           <span aria-hidden="true">✓</span> {doTitle}
@@ -487,7 +550,12 @@ export function UsageRules({
 
       <GlassCard
         material="tinted"
-        className="rounded-2xl p-6 border border-mg-cream/5 bg-mg-surface"
+      style={{
+                backgroundImage:
+                  'linear-gradient(155deg, rgba(255,250,202,0.07) 0%, rgba(255,250,202,0.02) 45%, rgba(179,66,232,0.16) 100%)',
+                backgroundColor: 'rgba(36, 18, 56, 0.72)',
+              }}
+        className="rounded-2xl p-6 border border-mg-cream/5"
       >
         <h3 className="font-bold mb-4 text-mg-violet flex items-center gap-2">
           <span aria-hidden="true">✕</span> {dontTitle}
@@ -519,7 +587,12 @@ export function MotionPrinciples({ principles }: { principles: MotionPrinciple[]
         <GlassCard
           key={p.title}
           material="tinted"
-          className="rounded-2xl p-6 border border-mg-cream/5 bg-mg-surface"
+        style={{
+                backgroundImage:
+                  'linear-gradient(155deg, rgba(255,250,202,0.07) 0%, rgba(255,250,202,0.02) 45%, rgba(179,66,232,0.16) 100%)',
+                backgroundColor: 'rgba(36, 18, 56, 0.72)',
+              }}
+          className="rounded-2xl p-6 border border-mg-cream/5"
         >
           <h3 className="font-bold text-lg mb-2 font-[family-name:var(--font-display)]">
             {p.title}
@@ -535,7 +608,12 @@ export function MascotCard({ title, text, alt }: { title: string; text: string; 
   return (
     <GlassCard
       material="tinted"
-      className="rounded-3xl p-8 md:p-10 border border-mg-cream/5 flex flex-col md:flex-row gap-8 items-start bg-mg-surface"
+    style={{
+                backgroundImage:
+                  'linear-gradient(155deg, rgba(255,250,202,0.07) 0%, rgba(255,250,202,0.02) 45%, rgba(179,66,232,0.16) 100%)',
+                backgroundColor: 'rgba(36, 18, 56, 0.72)',
+              }}
+      className="rounded-3xl p-8 md:p-10 border border-mg-cream/5 flex flex-col md:flex-row gap-8 items-start"
     >
       <div className="w-32 h-32 shrink-0 rounded-3xl bg-mg-ink border border-mg-cream/10 flex items-center justify-center">
         <img src="/nix.svg" alt={alt} className="h-20 w-auto" />

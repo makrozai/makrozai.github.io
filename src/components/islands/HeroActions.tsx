@@ -1,4 +1,4 @@
-import { GlassButton } from '../liquid-glass/glass-button';
+import { GlassLink } from './GlassLink';
 
 interface HeroActionsProps {
   projectsLabel: string;
@@ -7,28 +7,19 @@ interface HeroActionsProps {
 }
 
 /**
- * Hero CTAs as LiquidGlass islands. Anchors keep native navigation;
- * the projects one scrolls to #projects on the same page.
+ * Hero CTAs. Both go through GlassLink, which owns the material recipes, so
+ * the hero and every other button on the site are guaranteed to match — this
+ * is the pair the visual direction was approved on.
  */
 export function HeroActions({ projectsLabel, blogLabel, blogHref }: HeroActionsProps) {
   return (
     <div className="flex flex-row flex-wrap items-center justify-start gap-3">
-      <GlassButton
-        size="lg"
-        material="tinted"
-        className="bg-mg-cream text-mg-ink hover:bg-white"
+      <GlassLink
+        label={projectsLabel}
+        variant="solid"
         onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-      >
-        {projectsLabel}
-      </GlassButton>
-      <GlassButton
-        size="lg"
-        material="tinted"
-        className="bg-white/25 text-mg-cream hover:bg-white/35"
-        asChild
-      >
-        <a href={blogHref}>{blogLabel}</a>
-      </GlassButton>
+      />
+      <GlassLink label={blogLabel} href={blogHref} variant="ghost" />
     </div>
   );
 }
