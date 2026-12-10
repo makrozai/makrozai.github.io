@@ -1,5 +1,17 @@
 import { describe, it, expect } from 'vitest';
-import { BRAND, PALETTE, TYPOGRAPHY, LOGO_VARIANTS, USAGE_RULES, VOICE, PERSONA } from './brand';
+import {
+  BRAND,
+  PALETTE,
+  TYPOGRAPHY,
+  LOGO_VARIANTS,
+  USAGE_RULES,
+  VOICE,
+  PERSONA,
+  CONTRAST,
+  CONTRAST_NOTES,
+  VOICE_EXAMPLES,
+  MOTION_PRINCIPLES,
+} from './brand';
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
@@ -54,9 +66,95 @@ describe('brand constants', () => {
     const ids = LOGO_VARIANTS.map((v) => v.id);
     expect(ids).toEqual(['isotype', 'wordmark', 'lockup']);
     for (const v of LOGO_VARIANTS) {
-      expect(v.asset).toMatch(/^\/nix\.svg$/);
+      expect(v.asset).toMatch(/^\/logo\/[a-z-]+\.svg$/);
       expect(v.minSize).toMatch(/^\d+ px$/);
     }
+  });
+});
+
+describe('logo assets', () => {
+  it('points each variant at its own distinct asset', () => {
+    expect(LOGO_VARIANTS.map((v) => v.asset)).toEqual([
+      '/logo/isotype.svg',
+      '/logo/wordmark.svg',
+      '/logo/lockup.svg',
+    ]);
+    const assets = LOGO_VARIANTS.map((v) => v.asset);
+    expect(new Set(assets).size).toBe(assets.length);
+  });
+
+  it('states a plausible minimum size for each variant', () => {
+    const byId = Object.fromEntries(LOGO_VARIANTS.map((v) => [v.id, v.minSize]));
+    expect(byId.isotype).toBe('32 px');
+    expect(byId.wordmark).toBe('96 px');
+    expect(byId.lockup).toBe('160 px');
+  });
+});
+
+describe('contrast table', () => {
+  it('lists the four measured colours with the exact ratios on ink', () => {
+    expect(CONTRAST).toHaveLength(4);
+    expect(CONTRAST.map((r) => r.hex)).toEqual(['#fffaca', '#eb99ff', '#b342e8', '#5e1d89']);
+    expect(CONTRAST.map((r) => r.onInk)).toEqual(['18.45', '9.82', '4.53', '1.88']);
+    expect(CONTRAST.map((r) => r.passes)).toEqual([true, true, true, false]);
+  });
+
+  it('has ES + EN names and verdicts for every row', () => {
+    for (const r of CONTRAST) {
+      expect(r.name.es.length).toBeGreaterThan(0);
+      expect(r.name.en.length).toBeGreaterThan(0);
+      expect(r.verdict.es.length).toBeGreaterThan(0);
+      expect(r.verdict.en.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('states the two cross measurements verbatim', () => {
+    expect(CONTRAST_NOTES.onViolet.es).toContain('4.07');
+    expect(CONTRAST_NOTES.onViolet.en).toContain('4.07');
+    expect(CONTRAST_NOTES.onCream.es).toContain('9.83');
+    expect(CONTRAST_NOTES.onCream.en).toContain('9.83');
+  });
+});
+
+describe('voice examples', () => {
+  it('come in good/bad pairs in both languages', () => {
+    expect(VOICE_EXAMPLES.length).toBeGreaterThanOrEqual(4);
+    expect(VOICE_EXAMPLES.length).toBeLessThanOrEqual(5);
+    for (const ex of VOICE_EXAMPLES) {
+      for (const lang of ['es', 'en'] as const) {
+        expect(ex.topic[lang].length).toBeGreaterThan(0);
+        expect(ex.good[lang].length).toBeGreaterThan(20);
+        expect(ex.bad[lang].length).toBeGreaterThan(20);
+        expect(ex.good[lang]).not.toBe(ex.bad[lang]);
+      }
+    }
+  });
+
+  it('the bad line reads like corporate speak, not the brand voice', () => {
+    for (const ex of VOICE_EXAMPLES) {
+      expect(ex.bad.es).toMatch(/solución|garantizamos|extremadamente|mejores prácticas|potenciamos/i);
+    }
+  });
+});
+
+describe('motion principles', () => {
+  it('state at least four principles in both languages', () => {
+    expect(MOTION_PRINCIPLES.length).toBeGreaterThanOrEqual(4);
+    for (const p of MOTION_PRINCIPLES) {
+      expect(p.title.es.length).toBeGreaterThan(0);
+      expect(p.title.en.length).toBeGreaterThan(0);
+      expect(p.text.es.length).toBeGreaterThan(20);
+      expect(p.text.en.length).toBeGreaterThan(20);
+    }
+  });
+
+  it('cover timing, easing, orchestration and reduced motion', () => {
+    const es = MOTION_PRINCIPLES.map((p) => `${p.title.es} ${p.text.es}`).join(' ').toLowerCase();
+    expect(es).toContain('150');
+    expect(es).toContain('300');
+    expect(es).toContain('ease-out');
+    expect(es).toContain('ease-in');
+    expect(es).toContain('reduced-motion');
   });
 });
 

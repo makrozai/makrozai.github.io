@@ -2,7 +2,20 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { BRAND, PALETTE, TYPOGRAPHY, LOGO_VARIANTS, USAGE_RULES, VOICE, PERSONA } from '../data/brand';
+import Icon from '../components/Icon.astro';
+import {
+  BRAND,
+  PALETTE,
+  TYPOGRAPHY,
+  LOGO_VARIANTS,
+  USAGE_RULES,
+  VOICE,
+  PERSONA,
+  CONTRAST,
+  CONTRAST_NOTES,
+  VOICE_EXAMPLES,
+  MOTION_PRINCIPLES,
+} from '../data/brand';
 
 const t = {
   es: {
@@ -12,10 +25,14 @@ const t = {
     sections: {
       identity: 'Identidad',
       personality: 'Personalidad y voz',
+      voiceExamples: 'Ejemplos de voz',
       color: 'Paleta de color',
       type: 'Tipografía',
+      contrast: 'Contraste, tipografía y espaciado',
       logo: 'Logo y variantes',
+      construction: 'Construcción y uso visual',
       usage: 'Reglas de uso',
+      motion: 'Movimiento',
       mascot: 'Nix',
     },
     positioning: 'Posicionamiento',
@@ -34,6 +51,30 @@ const t = {
     download: 'Descargar isotipo (SVG)',
     copyHex: 'Copiar',
     copied: 'Copiado',
+    clearSpace: 'Área de respeto',
+    clearSpaceRule:
+      'X es la altura de las orejas de Nix. Ese margen queda vacío alrededor de cualquier logo: ni texto, ni iconos, ni otras marcas.',
+    minSizeNote:
+      'El isotipo nunca se publica por debajo de 32 px de alto. Por debajo, la silueta de Nix deja de leerse.',
+    examplesSub: 'Ejemplos visuales',
+    contrastSub: 'Contraste WCAG sobre Tinta',
+    crossNotes: 'Mediciones cruzadas',
+    specimensSub: 'Especímenes',
+    spacingSub: 'Escala de espaciado',
+    spacingNote:
+      'Multiplos de 4 px. Cada barra mide exactamente el valor indicado, sin escalar.',
+    colColor: 'Color',
+    colHex: 'Hex',
+    colOnInk: 'Sobre Tinta #0d0a16',
+    colVerdict: 'Veredicto',
+    tileCorrect: 'Correcto',
+    tileStretched: 'Estirado',
+    tileRecoloured: 'Fuera de paleta',
+    tileLowContrast: 'Bajo contraste',
+    voiceGood: 'Correcto',
+    voiceBad: 'Viola la voz',
+    motionIntro:
+      'Animar es fácil; animar bien, no. Estas son las reglas que cumplen todas las piezas de makrozai.',
   },
   en: {
     label: 'Brand manual',
@@ -42,10 +83,14 @@ const t = {
     sections: {
       identity: 'Identity',
       personality: 'Personality and voice',
+      voiceExamples: 'Voice examples',
       color: 'Colour palette',
       type: 'Typography',
+      contrast: 'Contrast, typography and spacing',
       logo: 'Logo and variants',
+      construction: 'Construction and visual usage',
       usage: 'Usage rules',
+      motion: 'Motion',
       mascot: 'Nix',
     },
     positioning: 'Positioning',
@@ -64,11 +109,77 @@ const t = {
     download: 'Download isotype (SVG)',
     copyHex: 'Copy',
     copied: 'Copied',
+    clearSpace: 'Clear space',
+    clearSpaceRule:
+      'X is the height of Nix’s ears. That margin stays empty around any logo: no text, no icons, no other marks.',
+    minSizeNote:
+      'The isotype is never published below 32 px tall. Below that, Nix’s silhouette stops reading.',
+    examplesSub: 'Visual examples',
+    contrastSub: 'WCAG contrast on Ink',
+    crossNotes: 'Cross measurements',
+    specimensSub: 'Specimens',
+    spacingSub: 'Spacing scale',
+    spacingNote: 'Multiples of 4 px. Each bar measures exactly the value shown, unscaled.',
+    colColor: 'Colour',
+    colHex: 'Hex',
+    colOnInk: 'On Ink #0d0a16',
+    colVerdict: 'Verdict',
+    tileCorrect: 'Correct',
+    tileStretched: 'Stretched',
+    tileRecoloured: 'Off-palette',
+    tileLowContrast: 'Low contrast',
+    voiceGood: 'Correct',
+    voiceBad: 'Violates the voice',
+    motionIntro:
+      'Animating is easy; animating well is not. These are the rules every makrozai piece follows.',
   },
 };
 
 const L = 'es';
 const c = t[L];
+
+/** Visual do/don't tiles: how the logo must NOT be rendered, plus one correct. */
+const logoExampleTiles = [
+  { label: c.tileCorrect, ok: true, bg: 'bg-mg-ink', imgStyle: '' },
+  {
+    label: c.tileStretched,
+    ok: false,
+    bg: 'bg-mg-ink',
+    imgStyle: 'transform: scaleX(1.7)',
+  },
+  {
+    label: c.tileRecoloured,
+    ok: false,
+    bg: 'bg-mg-ink',
+    imgStyle: 'filter: hue-rotate(140deg) saturate(1.8)',
+  },
+  { label: c.tileLowContrast, ok: false, bg: 'bg-mg-violet-mid', imgStyle: '' },
+];
+
+/** Type specimens: the two brand faces at real sizes, labelled in px. */
+const typeSpecimens = [
+  {
+    label: 'Display — Space Grotesk',
+    face: 'font-[family-name:var(--font-display)] font-bold',
+    samples: [
+      { px: 48, text: 'Code that thinks ahead.' },
+      { px: 32, text: 'Full Stack & AI Engineer' },
+      { px: 20, text: 'Nix, el gato espacial' },
+    ],
+  },
+  {
+    label: 'Body — Inter',
+    face: 'font-[family-name:var(--font-sans)]',
+    samples: [
+      { px: 18, text: 'Cuerpo por defecto: Inter a 18 px para los párrafos largos.' },
+      { px: 16, text: 'Inter a 16 px para interfaz, navegación y botones.' },
+      { px: 14, text: 'Inter a 14 px para etiquetas y texto secundario.' },
+    ],
+  },
+];
+
+/** Spacing scale: each bar is literally that many pixels wide. */
+const spacingScale = [4, 8, 12, 16, 24, 32, 48, 64];
 ---
 
 <BaseLayout
@@ -171,6 +282,46 @@ const c = t[L];
         </ul>
       </section>
 
+      <!-- Voice examples -->
+      <section class="mb-24">
+        <h2
+          class="text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-8 border-b border-mg-cream/10 pb-4 flex items-center gap-2"
+        >
+          <Icon name="pen-nib" size={14} />
+          {c.sections.voiceExamples}
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {
+            VOICE_EXAMPLES.map((ex) => (
+              <div class="glass rounded-2xl p-6 border border-mg-cream/5 flex flex-col gap-3">
+                <h3 class="text-[11px] uppercase tracking-widest text-mg-orchid font-semibold">
+                  {ex.topic[L]}
+                </h3>
+                <p class="text-sm leading-relaxed flex gap-3">
+                  <span class="text-mg-orchid shrink-0" aria-hidden="true">
+                    ✓
+                  </span>
+                  <span class="text-mg-cream/85">
+                    <span class="sr-only">{c.voiceGood}: </span>
+                    {ex.good[L]}
+                  </span>
+                </p>
+                <p class="text-sm leading-relaxed flex gap-3">
+                  <span class="text-mg-violet shrink-0" aria-hidden="true">
+                    ✕
+                  </span>
+                  <span class="text-mg-cream/60">
+                    <span class="sr-only">{c.voiceBad}: </span>
+                    {ex.bad[L]}
+                  </span>
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
       <!-- Colour -->
       <section class="mb-24">
         <h2
@@ -222,6 +373,139 @@ const c = t[L];
         </div>
       </section>
 
+      <!-- Contrast, typography and spacing -->
+      <section class="mb-24">
+        <h2
+          class="text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-8 border-b border-mg-cream/10 pb-4 flex items-center gap-2"
+        >
+          <Icon name="palette" size={14} />
+          {c.sections.contrast}
+        </h2>
+
+        <!-- WCAG contrast table -->
+        <h3 class="text-[11px] uppercase tracking-widest text-mg-cream/60 font-semibold mb-4">
+          {c.contrastSub}
+        </h3>
+        <div class="glass rounded-2xl border border-mg-cream/5 overflow-hidden mb-4">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm min-w-[560px]">
+              <thead>
+                <tr class="border-b border-mg-cream/10">
+                  <th
+                    scope="col"
+                    class="text-left text-[11px] uppercase tracking-widest text-mg-cream/60 font-semibold p-4"
+                    >{c.colColor}</th
+                  >
+                  <th
+                    scope="col"
+                    class="text-left text-[11px] uppercase tracking-widest text-mg-cream/60 font-semibold p-4"
+                    >{c.colHex}</th
+                  >
+                  <th
+                    scope="col"
+                    class="text-left text-[11px] uppercase tracking-widest text-mg-cream/60 font-semibold p-4"
+                    >{c.colOnInk}</th
+                  >
+                  <th
+                    scope="col"
+                    class="text-left text-[11px] uppercase tracking-widest text-mg-cream/60 font-semibold p-4"
+                    >{c.colVerdict}</th
+                  >
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  CONTRAST.map((r) => (
+                    <tr class="border-b border-mg-cream/5 last:border-b-0">
+                      <td class="p-4 whitespace-nowrap">
+                        <span
+                          class="inline-block w-3 h-3 rounded-full mr-2 align-middle"
+                          style={`background:${r.hex}`}
+                          aria-hidden="true"
+                        />
+                        <span class="font-semibold">{r.name[L]}</span>
+                      </td>
+                      <td class="p-4 font-mono text-xs text-mg-orchid">{r.hex}</td>
+                      <td class="p-4 font-mono">{r.onInk}</td>
+                      <td class={`p-4 ${r.passes ? 'text-mg-cream/85' : 'font-semibold text-mg-cream'}`}>
+                        <span
+                          class={`mr-2 ${r.passes ? 'text-mg-orchid' : 'text-mg-violet'}`}
+                          aria-hidden="true"
+                        >
+                          {r.passes ? '✓' : '✕'}
+                        </span>
+                        {r.verdict[L]}
+                      </td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="text-sm text-mg-cream/65 leading-relaxed flex gap-3">
+          <span class="text-mg-violet shrink-0" aria-hidden="true">—</span>
+          <span>
+            <strong class="text-mg-cream">{c.crossNotes}:</strong>
+            {CONTRAST_NOTES.onViolet[L]}
+            {CONTRAST_NOTES.onCream[L]}
+          </span>
+        </p>
+
+        <!-- Type specimens -->
+        <h3 class="text-[11px] uppercase tracking-widest text-mg-cream/60 font-semibold mt-10 mb-4">
+          {c.specimensSub}
+        </h3>
+        <div class="glass rounded-2xl border border-mg-cream/5 p-6 flex flex-col gap-8">
+          {
+            typeSpecimens.map((group) => (
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-mg-orchid font-semibold mb-4">
+                  {group.label}
+                </p>
+                <div class="flex flex-col gap-4">
+                  {group.samples.map((s) => (
+                    <div class="flex items-baseline gap-4 border-b border-mg-cream/5 pb-3 last:border-b-0">
+                      <span class="w-16 shrink-0 font-mono text-xs text-mg-cream/60">{s.px} px</span>
+                      <p
+                        class={`${group.face} text-mg-cream leading-tight break-words`}
+                        style={`font-size:${s.px}px`}
+                      >
+                        {s.text}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
+        <!-- Spacing scale -->
+        <h3 class="text-[11px] uppercase tracking-widest text-mg-cream/60 font-semibold mt-10 mb-4">
+          {c.spacingSub}
+        </h3>
+        <div class="glass rounded-2xl border border-mg-cream/5 p-6">
+          <p class="text-sm text-mg-cream/65 leading-relaxed mb-5">{c.spacingNote}</p>
+          <div class="flex flex-col gap-3">
+            {
+              spacingScale.map((n) => (
+                <div class="flex items-center gap-4">
+                  <span class="w-14 text-right font-mono text-xs text-mg-cream/60 shrink-0">
+                    {n} px
+                  </span>
+                  <div
+                    class="h-4 rounded-[2px] bg-mg-violet"
+                    style={`width:${n}px`}
+                    aria-hidden="true"
+                  />
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
       <!-- Logo -->
       <section class="mb-24">
         <h2
@@ -235,7 +519,12 @@ const c = t[L];
             LOGO_VARIANTS.map((v) => (
               <div class="glass rounded-2xl border border-mg-cream/5 overflow-hidden flex flex-col">
                 <div class="h-40 flex items-center justify-center bg-mg-ink border-b border-mg-cream/5">
-                  <img src={v.asset} alt={`${v.name[L]} — makrozai`} class="h-20 w-auto" loading="lazy" />
+                  <img
+                    src={v.asset}
+                    alt={`${v.name[L]} — makrozai`}
+                    class="max-h-20 w-auto max-w-full"
+                    loading="lazy"
+                  />
                 </div>
                 <div class="p-5 flex flex-col gap-2 flex-grow">
                   <h3 class="font-bold">{v.name[L]}</h3>
@@ -256,6 +545,79 @@ const c = t[L];
         >
           {c.download}
         </a>
+      </section>
+
+      <!-- Construction and visual usage -->
+      <section class="mb-24">
+        <h2
+          class="text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-8 border-b border-mg-cream/10 pb-4 flex items-center gap-2"
+        >
+          <Icon name="stack-simple" size={14} />
+          {c.sections.construction}
+        </h2>
+
+        <!-- Clear space -->
+        <div class="glass rounded-2xl border border-mg-cream/5 p-6 mb-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <img
+            src="/logo/construction.svg"
+            alt="Diagrama de área de respeto: el isotipo rodeado de un margen discontinuo igual a la altura de las orejas de Nix"
+            class="w-full max-w-sm mx-auto"
+            loading="lazy"
+          />
+          <div>
+            <h3 class="text-[11px] uppercase tracking-widest text-mg-cream/60 font-semibold mb-3">
+              {c.clearSpace}
+            </h3>
+            <p class="text-sm text-mg-cream/65 leading-relaxed">{c.clearSpaceRule}</p>
+          </div>
+        </div>
+
+        <!-- Minimum size -->
+        <div class="glass rounded-2xl border border-mg-cream/5 p-6 mb-6 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+          <div
+            class="shrink-0 bg-mg-ink rounded-xl border border-mg-cream/10 px-5 py-4 flex items-center justify-center"
+          >
+            <img src="/logo/isotype.svg" alt="" width="34" height="32" class="h-8 w-auto" />
+          </div>
+          <div>
+            <p class="text-mg-orchid font-mono text-lg mb-1">32 px</p>
+            <h3 class="text-[11px] uppercase tracking-widest text-mg-cream/60 font-semibold mb-2">
+              {c.minSize}
+            </h3>
+            <p class="text-sm text-mg-cream/65 leading-relaxed">{c.minSizeNote}</p>
+          </div>
+        </div>
+
+        <!-- Visual do / don't -->
+        <h3 class="text-[11px] uppercase tracking-widest text-mg-cream/60 font-semibold mb-4">
+          {c.examplesSub}
+        </h3>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {
+            logoExampleTiles.map((tile) => (
+              <div class="glass rounded-2xl border border-mg-cream/5 overflow-hidden flex flex-col">
+                <div class={`h-32 flex items-center justify-center ${tile.bg}`}>
+                  <img
+                    src="/logo/isotype.svg"
+                    alt=""
+                    class="h-16 w-auto"
+                    style={tile.imgStyle}
+                    loading="lazy"
+                  />
+                </div>
+                <p class="p-4 text-sm font-semibold text-mg-cream/85 flex items-center gap-2">
+                  <span
+                    class={tile.ok ? 'text-mg-orchid' : 'text-mg-violet'}
+                    aria-hidden="true"
+                  >
+                    {tile.ok ? '✓' : '✕'}
+                  </span>
+                  {tile.label}
+                </p>
+              </div>
+            ))
+          }
+        </div>
       </section>
 
       <!-- Usage rules -->
@@ -302,6 +664,33 @@ const c = t[L];
               }
             </ul>
           </div>
+        </div>
+      </section>
+
+      <!-- Motion -->
+      <section class="mb-24">
+        <h2
+          class="text-xs font-bold tracking-[0.2em] text-mg-violet uppercase mb-8 border-b border-mg-cream/10 pb-4 flex items-center gap-2"
+        >
+          <Icon name="clock" size={14} />
+          {c.sections.motion}
+        </h2>
+
+        <p class="text-sm text-mg-cream/65 leading-relaxed mb-6 max-w-3xl">
+          {c.motionIntro}
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {
+            MOTION_PRINCIPLES.map((p) => (
+              <div class="glass rounded-2xl p-6 border border-mg-cream/5">
+                <h3 class="font-bold text-lg mb-2 font-[family-name:var(--font-display)]">
+                  {p.title[L]}
+                </h3>
+                <p class="text-sm text-mg-cream/60 leading-relaxed">{p.text[L]}</p>
+              </div>
+            ))
+          }
         </div>
       </section>
 

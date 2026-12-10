@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { GlassCard } from '../liquid-glass/glass-card';
 import arrowUpRight from '../../assets/icons/arrow-up-right.svg?raw';
 
@@ -27,12 +28,21 @@ export function ProjectCards({ cards, lang }: ProjectCardsProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       {cards.map((project) => (
-        <a
+        <motion.a
           key={project.title}
           href={project.link}
           target="_blank"
           rel="noreferrer"
           className="group block h-full"
+          /*
+           * Only whileHover/whileTap — never `initial`. A framer-motion
+           * `initial` would be rendered as an inline style during SSR, so the
+           * cards would sit at opacity 0 until the island hydrated, which is
+           * exactly the class of bug that hid this section before.
+           */
+          whileHover={{ y: -6 }}
+          whileTap={{ scale: 0.995 }}
+          transition={{ type: 'spring', stiffness: 320, damping: 28 }}
         >
           <GlassCard
             material="tinted"
@@ -70,7 +80,7 @@ export function ProjectCards({ cards, lang }: ProjectCardsProps) {
               </span>
             </div>
           </GlassCard>
-        </a>
+        </motion.a>
       ))}
     </div>
   );

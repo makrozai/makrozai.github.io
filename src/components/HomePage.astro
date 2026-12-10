@@ -99,22 +99,29 @@ const categories = TECH_CATEGORIES.map((c) => ({
     <div class="relative z-10 max-w-7xl mx-auto px-6">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
         <div class="order-2 md:order-1 md:col-span-7">
-          <p class="text-xs md:text-sm text-mg-cream/60 font-medium tracking-[0.2em] uppercase mb-4 md:mb-6">
+          <p
+            class="mg-rise text-xs md:text-sm text-mg-cream/60 font-medium tracking-[0.2em] uppercase mb-4 md:mb-6"
+            style="animation-delay: 0ms"
+          >
             {t.eyebrow}
           </p>
 
           <h1
-            class="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-[0.95] font-[family-name:var(--font-display)]"
+            class="mg-rise text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-[0.95] font-[family-name:var(--font-display)]"
+            style="animation-delay: 90ms"
           >
             {t.h1a}<br />
             <span class="text-mg-violet">{t.h1b}</span>
           </h1>
 
-          <p class="mt-4 md:mt-8 text-base md:text-xl text-mg-cream/60 max-w-xl leading-relaxed font-light">
+          <p
+            class="mg-rise mt-4 md:mt-8 text-base md:text-xl text-mg-cream/60 max-w-xl leading-relaxed font-light"
+            style="animation-delay: 180ms"
+          >
             {t.lead}
           </p>
 
-          <div class="mt-6 md:mt-10">
+          <div class="mg-rise mt-6 md:mt-10" style="animation-delay: 270ms">
             <HeroActions
               projectsLabel={t.ctaProjects}
               blogLabel={t.ctaBlog}
@@ -123,7 +130,10 @@ const categories = TECH_CATEGORIES.map((c) => ({
             />
           </div>
 
-          <dl class="mt-8 md:mt-14 grid grid-cols-3 gap-4 md:gap-6 max-w-xl border-t border-mg-cream/10 pt-6 md:pt-8">
+          <dl
+            class="mg-rise mt-8 md:mt-14 grid grid-cols-3 gap-4 md:gap-6 max-w-xl border-t border-mg-cream/10 pt-6 md:pt-8"
+            style="animation-delay: 360ms"
+          >
             {
               t.metrics.map((m) => (
                 <div>
@@ -145,7 +155,8 @@ const categories = TECH_CATEGORIES.map((c) => ({
             alt={isEn ? 'Nix, the makrozai mascot' : 'Nix, la mascota de makrozai'}
             width="360"
             height="336"
-            class="w-24 sm:w-40 md:w-72 lg:w-80 h-auto"
+            class="mg-rise w-24 sm:w-40 md:w-72 lg:w-80 h-auto"
+            style="animation-delay: 140ms"
           />
         </div>
       </div>

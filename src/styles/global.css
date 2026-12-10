@@ -83,6 +83,50 @@ h1, h2, h3, h4 {
   overflow-wrap: anywhere;
 }
 
+/*
+ * Entrance for the hero. One orchestrated page-load sequence (eyebrow ->
+ * headline -> lead -> actions -> metrics), not a fade on every section.
+ * `both` keeps the final state after the run, and the reduced-motion block
+ * above collapses the duration to zero, so the content is never left hidden.
+ */
+@keyframes mg-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mg-rise {
+  animation: mg-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Mobile overlay: fade the surface, lift the content inside it. */
+@keyframes mg-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mg-menu-in {
+  animation: mg-menu-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Staggered so the list arrives as a group rather than all at once. */
+.mg-menu-item {
+  transition:
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

@@ -96,7 +96,7 @@ export const LOGO_VARIANTS = [
   {
     id: 'isotype',
     name: { es: 'Isotipo', en: 'Isotype' },
-    asset: '/nix.svg',
+    asset: '/logo/isotype.svg',
     description: {
       es: 'Nix aislado, sin texto. Para favicon, avatar de redes, watermark e iconos de app.',
       en: 'Nix alone, no text. For favicon, social avatars, watermarks and app icons.',
@@ -106,7 +106,7 @@ export const LOGO_VARIANTS = [
   {
     id: 'wordmark',
     name: { es: 'Wordmark', en: 'Wordmark' },
-    asset: '/nix.svg',
+    asset: '/logo/wordmark.svg',
     description: {
       es: 'Solo el nombre "makrozai" en minúsculas con el punto violeta. Para navbar y firmas.',
       en: 'Only the lowercase "makrozai" name with the violet dot. For navbars and signatures.',
@@ -116,14 +116,66 @@ export const LOGO_VARIANTS = [
   {
     id: 'lockup',
     name: { es: 'Logo completo', en: 'Lockup' },
-    asset: '/nix.svg',
+    asset: '/logo/lockup.svg',
     description: {
       es: 'Isotipo + wordmark en horizontal. Uso principal en navbar, presentaciones y documentos.',
       en: 'Isotype + wordmark horizontally. Primary use in navbars, presentations and documents.',
     },
-    minSize: '120 px',
+    minSize: '160 px',
   },
 ];
+
+/** WCAG contrast measured against the ink background (#0d0a16). */
+export interface ContrastRow {
+  name: { es: string; en: string };
+  hex: string;
+  /** Measured contrast ratio against Ink, as published in the brand audit. */
+  onInk: string;
+  verdict: { es: string; en: string };
+  passes: boolean;
+}
+
+export const CONTRAST: ContrastRow[] = [
+  {
+    name: { es: 'Crema', en: 'Cream' },
+    hex: '#fffaca',
+    onInk: '18.45',
+    verdict: { es: 'AA para texto normal', en: 'AA normal text' },
+    passes: true,
+  },
+  {
+    name: { es: 'Orquídea', en: 'Orchid' },
+    hex: '#eb99ff',
+    onInk: '9.82',
+    verdict: { es: 'AA para texto normal', en: 'AA normal text' },
+    passes: true,
+  },
+  {
+    name: { es: 'Violeta', en: 'Violet' },
+    hex: '#b342e8',
+    onInk: '4.53',
+    verdict: { es: 'AA para texto normal', en: 'AA normal text' },
+    passes: true,
+  },
+  {
+    name: { es: 'Violeta medio', en: 'Medium violet' },
+    hex: '#5e1d89',
+    onInk: '1.88',
+    verdict: { es: 'Falla — nunca usar en texto', en: 'Fails — never use for text' },
+    passes: false,
+  },
+];
+
+export const CONTRAST_NOTES = {
+  onViolet: {
+    es: 'Sobre Violeta #b342e8, Crema da 4.07: solo para texto grande (≥24 px o ≥19 px en bold).',
+    en: 'On Violet #b342e8, Cream gives 4.07: large text only (≥24 px or ≥19 px bold).',
+  },
+  onCream: {
+    es: 'Sobre Crema #fffaca, Violeta medio da 9.83 (AA): ahí sí puede ser texto.',
+    en: 'On Cream #fffaca, Medium violet gives 9.83 (AA): text is allowed there.',
+  },
+} as const;
 
 export const USAGE_RULES = {
   correct: {
@@ -159,6 +211,99 @@ export const USAGE_RULES = {
     ],
   },
 };
+
+/**
+ * Voice do/don't pairs: each topic shows one line written in the brand voice
+ * and one that violates it (corporate speak, adjectives without numbers).
+ */
+export const VOICE_EXAMPLES = [
+  {
+    topic: { es: 'Latencia', en: 'Latency' },
+    good: {
+      es: 'La API responde en menos de 5 ms en local y 40 ms en producción.',
+      en: 'The API answers in under 5 ms locally and 40 ms in production.',
+    },
+    bad: {
+      es: 'Nuestra plataforma es extremadamente rápida y ultraperformante.',
+      en: 'Our platform is extremely fast and ultra performant.',
+    },
+  },
+  {
+    topic: { es: 'Design system', en: 'Design system' },
+    good: {
+      es: 'Un design system con 42 componentes. Si falta uno, lo pides y entra en la siguiente iteración.',
+      en: 'A design system with 42 components. If one is missing, you ask and it lands next iteration.',
+    },
+    bad: {
+      es: 'Ofrecemos una solución integral y escalable para todos tus flujos de trabajo.',
+      en: 'We offer a complete, scalable solution for all your workflows.',
+    },
+  },
+  {
+    topic: { es: 'Disponibilidad', en: 'Availability' },
+    good: {
+      es: '99,9% de uptime en los últimos 12 meses. Una sola caída: 6 minutos en agosto.',
+      en: '99.9% uptime over the last 12 months. One outage: 6 minutes in August.',
+    },
+    bad: {
+      es: 'Garantizamos la máxima disponibilidad con soporte excepcional las 24 horas.',
+      en: 'We guarantee maximum availability with exceptional round-the-clock support.',
+    },
+  },
+  {
+    topic: { es: 'Testing', en: 'Testing' },
+    good: {
+      es: 'Cobertura al 87%. Los tests críticos corren en cada push y terminan en 40 segundos.',
+      en: '87% coverage. Critical tests run on every push and finish in 40 seconds.',
+    },
+    bad: {
+      es: 'Aplicamos las mejores prácticas de calidad para asegurar resultados robustos.',
+      en: 'We apply best-in-class quality practices to ensure robust results.',
+    },
+  },
+  {
+    topic: { es: 'IA en producción', en: 'AI in production' },
+    good: {
+      es: 'El modelo clasifica 1.200 tickets al día con 94% de precisión. El resto lo revisa una persona.',
+      en: 'The model triages 1,200 tickets a day at 94% precision. A person reviews the rest.',
+    },
+    bad: {
+      es: 'Potenciamos tu negocio con inteligencia artificial de última generación.',
+      en: 'We power your business with state-of-the-art artificial intelligence.',
+    },
+  },
+];
+
+export const MOTION_PRINCIPLES = [
+  {
+    title: { es: 'Duración', en: 'Duration' },
+    text: {
+      es: 'Hover entre 150 y 300 ms. Nada de transiciones de medio segundo en lo que el usuario ya espera.',
+      en: 'Hover runs 150 to 300 ms. No half-second transitions on what the user is already waiting for.',
+    },
+  },
+  {
+    title: { es: 'Entrada y salida', en: 'Enter and exit' },
+    text: {
+      es: 'Entradas en ease-out, salidas en ease-in. La salida siempre va más rápido que la entrada.',
+      en: 'Ease-out for entrances, ease-in for exits. The exit is always faster than the entrance.',
+    },
+  },
+  {
+    title: { es: 'Un solo momento', en: 'One moment' },
+    text: {
+      es: 'Una sola coreografía al cargar la página. El resto se queda quieto: cero efectos dispersos.',
+      en: 'One choreography on page load. Everything else stays still: zero scattered effects.',
+    },
+  },
+  {
+    title: { es: 'Movimiento reducido', en: 'Reduced motion' },
+    text: {
+      es: 'Con prefers-reduced-motion todo se congela: sin desplazamientos, sin parallax, solo cambios de estado instantáneos.',
+      en: 'With prefers-reduced-motion everything freezes: no slides, no parallax, only instant state changes.',
+    },
+  },
+];
 
 export const VOICE = {
   principles: {

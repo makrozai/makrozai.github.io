@@ -87,16 +87,20 @@ test('brand manual documents palette, logo rules and the mascot', async ({ page 
 
   await expect(page.getByRole('heading', { level: 1 })).toContainText('makrozai');
 
-  // Every official colour is documented with its hex.
+  // Every official colour is documented. The palette renders each hex as a
+  // <code>, and the contrast table repeats it in a <td>, so assert on the
+  // first occurrence rather than requiring a unique match.
   for (const hex of ['#fffaca', '#eb99ff', '#b342e8', '#5e1d89', '#0d0a16']) {
-    await expect(page.getByText(hex, { exact: true })).toBeVisible();
+    await expect(page.getByText(hex, { exact: true }).first()).toBeVisible();
   }
 
   // Usage rules and the mascot story.
   await expect(page.getByRole('heading', { name: 'Reglas de uso' })).toBeVisible();
   await expect(page.getByRole('heading', { level: 2, name: 'Nix' })).toBeVisible();
   await expect(page.getByRole('heading', { level: 3, name: 'Nix' })).toBeVisible();
-  await expect(page.getByText(/gato espacial/)).toBeVisible();
+  // The mascot story now appears twice — as the card title and as the
+  // paragraph — so match the first occurrence.
+  await expect(page.getByText(/gato espacial/).first()).toBeVisible();
 });
 
 test('unknown route returns the 404 page', async ({ page }) => {

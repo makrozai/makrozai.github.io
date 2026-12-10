@@ -113,11 +113,10 @@ const items = [
 -->
 <div
   id="mg-menu"
-  class="fixed inset-0 z-[60] hidden md:hidden"
+  class="fixed inset-0 z-[60] md:hidden opacity-0 invisible pointer-events-none transition-[opacity,visibility] duration-300 ease-out"
   style="background: rgba(13, 10, 22, 0.86); backdrop-filter: blur(28px) saturate(140%); -webkit-backdrop-filter: blur(28px) saturate(140%);"
-  hidden
 >
-  <div class="flex flex-col h-full px-6 py-6">
+  <div id="mg-menu-panel" class="flex flex-col h-full px-6 py-6">
     <div class="flex items-center justify-between">
       <a href={`${base}${t.home}`} class="flex items-center gap-3 min-h-[44px] text-2xl font-black tracking-tighter font-[family-name:var(--font-display)]">
         <img src={`${base}/nix.svg`} alt="" width="30" height="28" class="shrink-0" aria-hidden="true" />
@@ -166,11 +165,21 @@ const items = [
   const open = document.getElementById('mg-menu-open');
   const close = document.getElementById('mg-menu-close');
   const menu = document.getElementById('mg-menu') as HTMLElement | null;
+  const panel = document.getElementById('mg-menu-panel') as HTMLElement | null;
+
+  const isOpen = () => !!menu && !menu.classList.contains('invisible');
 
   const setOpen = (next: boolean) => {
-    if (!menu || !open) return;
-    menu.hidden = !next;
-    menu.classList.toggle('hidden', !next);
+    if (!menu || !open || !panel) return;
+    menu.classList.toggle('opacity-0', !next);
+    menu.classList.toggle('invisible', !next);
+    menu.classList.toggle('pointer-events-none', !next);
+    // Re-run the lift each time it opens so the animation is not skipped.
+    if (next) {
+      panel.classList.remove('mg-menu-in');
+      void panel.offsetWidth;
+      panel.classList.add('mg-menu-in');
+    }
     open.setAttribute('aria-expanded', String(next));
     document.documentElement.style.overflow = next ? 'hidden' : '';
     if (next) close?.focus();
@@ -181,6 +190,10 @@ const items = [
   close?.addEventListener('click', () => setOpen(false));
   menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menu && !menu.hidden) setOpen(false);
+    if (e.key === 'Escape' && isOpen()) setOpen(false);
+  });
+  // Never leave the page scroll-locked if the viewport grows past the breakpoint.
+  window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
+    if (e.matches && isOpen()) setOpen(false);
   });
 </script>
