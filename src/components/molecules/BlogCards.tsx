@@ -1,4 +1,4 @@
-import { GlassCard } from '../liquid-glass/glass-card';
+import { GlassPanel } from '../atoms/GlassPanel';
 import { Tag } from '../atoms/Tag';
 
 /** Plain, JSON-serialisable card data — Astro island props cannot be functions. */
@@ -17,17 +17,15 @@ interface BlogCardsProps {
 }
 
 /**
- * Blog index cards as real GlassCard surfaces. They were styled with our own
- * `.glass` CSS while the home page used the engine, so the two views showed
- * different materials for the same kind of object.
+ * Blog index cards on the site's own GlassPanel material — the same CSS
+ * the navbar uses, so every surface on the site reads as one material.
  */
 export function BlogCards({ cards, minutesLabel }: BlogCardsProps) {
   return (
     <div className="flex flex-col gap-6">
       {cards.map((card) => (
         <a key={card.href} href={card.href} className="group block">
-          <GlassCard
-            tint={0.35}
+          <GlassPanel
             className="p-8 text-mg-cream border border-mg-cream/15 hover:border-mg-violet/50 transition-colors duration-500"
           >
             <p className="text-mg-cream/60 text-xs tracking-widest uppercase font-semibold mb-3">
@@ -42,7 +40,7 @@ export function BlogCards({ cards, minutesLabel }: BlogCardsProps) {
                 <Tag key={tag} label={tag} />
               ))}
             </div>
-          </GlassCard>
+          </GlassPanel>
         </a>
       ))}
     </div>

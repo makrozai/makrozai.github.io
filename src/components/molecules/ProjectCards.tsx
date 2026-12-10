@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { GlassCard } from '../liquid-glass/glass-card';
+import { GlassPanel } from '../atoms/GlassPanel';
 import { Tag } from '../atoms/Tag';
 import arrowUpRight from '../../assets/icons/arrow-up-right.svg?raw';
 
@@ -45,8 +45,7 @@ export function ProjectCards({ cards, lang }: ProjectCardsProps) {
           whileTap={{ scale: 0.995 }}
           transition={{ type: 'spring', stiffness: 320, damping: 28 }}
         >
-          <GlassCard
-            tint={0.35}
+          <GlassPanel
             className="h-full p-8 md:p-10 text-mg-cream border border-mg-cream/15 hover:border-mg-violet/50 transition-colors duration-500 flex flex-col justify-between"
           >
             <div className="relative mb-10 pr-10">
@@ -75,7 +74,7 @@ export function ProjectCards({ cards, lang }: ProjectCardsProps) {
                 {lang === 'en' ? 'opens in a new tab' : 'se abre en una pestaña nueva'}
               </span>
             </div>
-          </GlassCard>
+          </GlassPanel>
         </motion.a>
       ))}
     </div>

@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { GlassCard } from '../liquid-glass/glass-card';
+import { GlassPanel } from '../atoms/GlassPanel';
 
 /*
  * One component per /brand section, so each section hydrates as a single
@@ -10,10 +10,9 @@ import { GlassCard } from '../liquid-glass/glass-card';
  * function (a dropped prop throws on hydration and silently empties the
  * island, the bug that hid the featured-work section before).
  *
- * The hand-rolled `.glass` panels are now the kit's GlassCard. The only
- * material change is `glass` → `bg-mg-surface`: tinted glass paints in the
- * host's own background colour, and every layout class (padding, grid,
- * borders, hover) stays exactly as it was.
+ * These panels use GlassPanel, the site's own glass material — the same CSS
+ * the navbar uses. Every layout class (padding, grid, borders, hover) stays
+ * exactly as the original markup had it.
  */
 
 export interface VoicePrinciple {
@@ -25,14 +24,13 @@ export function VoicePrinciples({ principles }: { principles: VoicePrinciple[] }
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
       {principles.map((p) => (
-        <GlassCard
-          tint={0.35}
+        <GlassPanel
           key={p.title}
-          className="rounded-2xl p-6 border border-mg-cream/5"
+          className="p-6 border border-mg-cream/5"
         >
           <h3 className="font-bold text-lg mb-2 font-[family-name:var(--font-display)]">{p.title}</h3>
           <p className="text-sm text-mg-cream/55 leading-relaxed">{p.text}</p>
-        </GlassCard>
+        </GlassPanel>
       ))}
     </div>
   );
@@ -56,10 +54,9 @@ export function VoiceExamples({
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       {examples.map((ex) => (
-        <GlassCard
-          tint={0.35}
+        <GlassPanel
           key={ex.topic}
-          className="rounded-2xl p-6 border border-mg-cream/5 flex flex-col gap-3"
+          className="p-6 border border-mg-cream/5 flex flex-col gap-3"
         >
           <h3 className="text-[11px] uppercase tracking-widest text-mg-orchid font-semibold">
             {ex.topic}
@@ -82,7 +79,7 @@ export function VoiceExamples({
               {ex.bad}
             </span>
           </p>
-        </GlassCard>
+        </GlassPanel>
       ))}
     </div>
   );
@@ -98,10 +95,9 @@ export function ColorSwatches({ swatches }: { swatches: SwatchCard[] }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
       {swatches.map((s) => (
-        <GlassCard
-          tint={0.35}
+        <GlassPanel
           key={s.hex}
-          className="rounded-2xl overflow-hidden border border-mg-cream/5"
+          className="overflow-hidden border border-mg-cream/5"
         >
           <div className="h-24 w-full" style={{ background: s.hex }} aria-hidden="true" />
           <div className="p-5">
@@ -111,7 +107,7 @@ export function ColorSwatches({ swatches }: { swatches: SwatchCard[] }) {
             </div>
             <p className="text-xs text-mg-cream/50 leading-relaxed">{s.role}</p>
           </div>
-        </GlassCard>
+        </GlassPanel>
       ))}
     </div>
   );
@@ -127,10 +123,9 @@ export function TypographyUsage({ fonts }: { fonts: FontSpec[] }) {
   return (
     <div className="flex flex-col gap-4">
       {fonts.map((f) => (
-        <GlassCard
-          tint={0.35}
+        <GlassPanel
           key={f.name}
-          className="rounded-2xl p-6 border border-mg-cream/5 flex flex-col md:flex-row md:items-center gap-4"
+          className="p-6 border border-mg-cream/5 flex flex-col md:flex-row md:items-center gap-4"
         >
           <div className="md:w-56 shrink-0">
             <p className="text-[11px] uppercase tracking-widest text-mg-cream/60 font-semibold mb-1">
@@ -139,7 +134,7 @@ export function TypographyUsage({ fonts }: { fonts: FontSpec[] }) {
             <p className="text-xl font-semibold">{f.family}</p>
           </div>
           <p className="text-sm text-mg-cream/55 leading-relaxed">{f.usage}</p>
-        </GlassCard>
+        </GlassPanel>
       ))}
     </div>
   );
@@ -167,9 +162,8 @@ export function ContrastTable({
       <h3 className="text-[11px] uppercase tracking-widest text-mg-cream/60 font-semibold mb-4">
         {title}
       </h3>
-      <GlassCard
-        tint={0.35}
-        className="rounded-2xl border border-mg-cream/5 overflow-hidden mb-4"
+      <GlassPanel
+        className="border border-mg-cream/5 overflow-hidden mb-4"
       >
         <div className="overflow-x-auto">
           <table className="w-full text-sm min-w-[560px]">
@@ -230,7 +224,7 @@ export function ContrastTable({
             </tbody>
           </table>
         </div>
-      </GlassCard>
+      </GlassPanel>
     </>
   );
 }
@@ -259,9 +253,8 @@ export function TypeSpecimens({
       <h3 className="text-[11px] uppercase tracking-widest text-mg-cream/60 font-semibold mt-10 mb-4">
         {specimensTitle}
       </h3>
-      <GlassCard
-        tint={0.35}
-        className="rounded-2xl border border-mg-cream/5 p-6 flex flex-col gap-8"
+      <GlassPanel
+        className="border border-mg-cream/5 p-6 flex flex-col gap-8"
       >
         {groups.map((group) => (
           <div key={group.label}>
@@ -286,14 +279,13 @@ export function TypeSpecimens({
             </div>
           </div>
         ))}
-      </GlassCard>
+      </GlassPanel>
 
       <h3 className="text-[11px] uppercase tracking-widest text-mg-cream/60 font-semibold mt-10 mb-4">
         {spacingTitle}
       </h3>
-      <GlassCard
-        tint={0.35}
-        className="rounded-2xl border border-mg-cream/5 p-6"
+      <GlassPanel
+        className="border border-mg-cream/5 p-6"
       >
         <p className="text-sm text-mg-cream/65 leading-relaxed mb-5">{spacingNote}</p>
         <div className="flex flex-col gap-3">
@@ -310,7 +302,7 @@ export function TypeSpecimens({
             </div>
           ))}
         </div>
-      </GlassCard>
+      </GlassPanel>
     </>
   );
 }
@@ -332,10 +324,9 @@ export function LogoVariants({
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
       {variants.map((v) => (
-        <GlassCard
-          tint={0.35}
+        <GlassPanel
           key={v.asset}
-          className="rounded-2xl border border-mg-cream/5 overflow-hidden flex flex-col"
+          className="border border-mg-cream/5 overflow-hidden flex flex-col"
         >
           <div className="h-40 flex items-center justify-center bg-mg-ink border-b border-mg-cream/5">
             <img
@@ -352,7 +343,7 @@ export function LogoVariants({
               {minSizeLabel}: {v.minSize}
             </p>
           </div>
-        </GlassCard>
+        </GlassPanel>
       ))}
     </div>
   );
@@ -385,9 +376,8 @@ export function ConstructionUsage({
   return (
     <>
       {/* Clear space */}
-      <GlassCard
-        tint={0.35}
-        className="rounded-2xl border border-mg-cream/5 p-6 mb-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-center"
+      <GlassPanel
+        className="border border-mg-cream/5 p-6 mb-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-center"
       >
         <img
           src="/logo/construction.svg"
@@ -401,12 +391,11 @@ export function ConstructionUsage({
           </h3>
           <p className="text-sm text-mg-cream/65 leading-relaxed">{clearSpaceRule}</p>
         </div>
-      </GlassCard>
+      </GlassPanel>
 
       {/* Minimum size */}
-      <GlassCard
-        tint={0.35}
-        className="rounded-2xl border border-mg-cream/5 p-6 mb-6 flex flex-col sm:flex-row items-start sm:items-center gap-6"
+      <GlassPanel
+        className="border border-mg-cream/5 p-6 mb-6 flex flex-col sm:flex-row items-start sm:items-center gap-6"
       >
         <div className="shrink-0 bg-mg-ink rounded-xl border border-mg-cream/10 px-5 py-4 flex items-center justify-center">
           <img src="/logo/isotype.svg" alt="" width="34" height="32" className="h-8 w-auto" />
@@ -418,7 +407,7 @@ export function ConstructionUsage({
           </h3>
           <p className="text-sm text-mg-cream/65 leading-relaxed">{minSizeNote}</p>
         </div>
-      </GlassCard>
+      </GlassPanel>
 
       {/* Visual do / don't */}
       <h3 className="text-[11px] uppercase tracking-widest text-mg-cream/60 font-semibold mb-4">
@@ -426,10 +415,9 @@ export function ConstructionUsage({
       </h3>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {tiles.map((tile) => (
-          <GlassCard
-            tint={0.35}
+          <GlassPanel
             key={tile.label}
-            className="rounded-2xl border border-mg-cream/5 overflow-hidden flex flex-col"
+            className="border border-mg-cream/5 overflow-hidden flex flex-col"
           >
             <div className={`h-32 flex items-center justify-center ${tile.bg}`}>
               <img
@@ -449,7 +437,7 @@ export function ConstructionUsage({
               </span>
               {tile.label}
             </p>
-          </GlassCard>
+          </GlassPanel>
         ))}
       </div>
     </>
@@ -469,9 +457,8 @@ export function UsageRules({
 }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <GlassCard
-        tint={0.35}
-        className="rounded-2xl p-6 border border-mg-cream/5"
+      <GlassPanel
+        className="p-6 border border-mg-cream/5"
       >
         <h3 className="font-bold mb-4 text-mg-orchid flex items-center gap-2">
           <span aria-hidden="true">✓</span> {doTitle}
@@ -486,11 +473,10 @@ export function UsageRules({
             </li>
           ))}
         </ul>
-      </GlassCard>
+      </GlassPanel>
 
-      <GlassCard
-        tint={0.35}
-        className="rounded-2xl p-6 border border-mg-cream/5"
+      <GlassPanel
+        className="p-6 border border-mg-cream/5"
       >
         <h3 className="font-bold mb-4 text-mg-violet flex items-center gap-2">
           <span aria-hidden="true">✕</span> {dontTitle}
@@ -505,7 +491,7 @@ export function UsageRules({
             </li>
           ))}
         </ul>
-      </GlassCard>
+      </GlassPanel>
     </div>
   );
 }
@@ -519,16 +505,15 @@ export function MotionPrinciples({ principles }: { principles: MotionPrinciple[]
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
       {principles.map((p) => (
-        <GlassCard
-          tint={0.35}
+        <GlassPanel
           key={p.title}
-          className="rounded-2xl p-6 border border-mg-cream/5"
+          className="p-6 border border-mg-cream/5"
         >
           <h3 className="font-bold text-lg mb-2 font-[family-name:var(--font-display)]">
             {p.title}
           </h3>
           <p className="text-sm text-mg-cream/60 leading-relaxed">{p.text}</p>
-        </GlassCard>
+        </GlassPanel>
       ))}
     </div>
   );
@@ -536,9 +521,8 @@ export function MotionPrinciples({ principles }: { principles: MotionPrinciple[]
 
 export function MascotCard({ title, text, alt }: { title: string; text: string; alt: string }) {
   return (
-    <GlassCard
-      tint={0.35}
-      className="rounded-3xl p-8 md:p-10 border border-mg-cream/5 flex flex-col md:flex-row gap-8 items-start"
+    <GlassPanel
+      className="p-8 md:p-10 border border-mg-cream/5 flex flex-col md:flex-row gap-8 items-start"
     >
       <div className="w-32 h-32 shrink-0 rounded-3xl bg-mg-ink border border-mg-cream/10 flex items-center justify-center">
         <img src="/nix.svg" alt={alt} className="h-20 w-auto" />
@@ -547,6 +531,6 @@ export function MascotCard({ title, text, alt }: { title: string; text: string; 
         <h3 className="text-2xl font-bold mb-3 font-[family-name:var(--font-display)]">{title}</h3>
         <p className="text-mg-cream/65 leading-relaxed">{text}</p>
       </div>
-    </GlassCard>
+    </GlassPanel>
   );
 }
