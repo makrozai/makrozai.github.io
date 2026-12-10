@@ -58,6 +58,21 @@ h1, h2, h3, h4 {
     0 18px 40px -24px rgba(0, 0, 0, 0.8);
 }
 
+/*
+ * The kit's dark first-paint fallback hardcodes #282828 (its own neutral
+ * grey) in `dark:bg-[#282828]/(--glass-card-tint-dark)`. The brand ink is
+ * #241238, so the frame before WebGL draws carries the brand colour instead
+ * of a grey that reads as a hard panel. Only the colour is replaced; the
+ * alpha still comes from the kit's own variable.
+ *
+ * `html.dark` is set in BaseLayout so the dark branch always applies — the
+ * `dark:` variant otherwise follows prefers-color-scheme and light-mode
+ * visitors would get the kit's white fallback on a dark page.
+ */
+html.dark [data-glass-host].dark\:bg-\[\#282828\]\/\(--glass-card-tint-dark\) {
+  background-color: rgb(36 18 56 / var(--glass-card-tint-dark, 0.62));
+}
+
 /* Prose defaults for blog articles */
 .prose {
   --tw-prose-body: rgba(255, 250, 202, 0.78);

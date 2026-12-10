@@ -27,8 +27,8 @@ export function BlogCards({ cards, minutesLabel }: BlogCardsProps) {
       {cards.map((card) => (
         <a key={card.href} href={card.href} className="group block">
           <GlassCard
-            material="tinted"
-            className="p-8 bg-mg-surface text-mg-cream border border-mg-cream/15 hover:border-mg-violet/50 transition-colors duration-500"
+            tint={0.35}
+            className="p-8 text-mg-cream border border-mg-cream/15 hover:border-mg-violet/50 transition-colors duration-500"
           >
             <p className="text-mg-cream/60 text-xs tracking-widest uppercase font-semibold mb-3">
               {card.dateLabel} · {card.minutes} {minutesLabel}

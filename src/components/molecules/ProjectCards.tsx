@@ -46,8 +46,8 @@ export function ProjectCards({ cards, lang }: ProjectCardsProps) {
           transition={{ type: 'spring', stiffness: 320, damping: 28 }}
         >
           <GlassCard
-            material="tinted"
-            className="h-full p-8 md:p-10 bg-mg-surface text-mg-cream border border-mg-cream/15 hover:border-mg-violet/50 transition-colors duration-500 flex flex-col justify-between"
+            tint={0.35}
+            className="h-full p-8 md:p-10 text-mg-cream border border-mg-cream/15 hover:border-mg-violet/50 transition-colors duration-500 flex flex-col justify-between"
           >
             <div className="relative mb-10 pr-10">
               {/* Signals the card leaves the site. Static asset, no user input. */}

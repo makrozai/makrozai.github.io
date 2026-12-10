@@ -2,63 +2,75 @@ import { chromium } from '@playwright/test';
 
 const BASE = process.env.BASE || 'http://localhost:4321';
 
-const BUTTONS = `(() => {
-  const describe = (el) => {
-    const cs = getComputedStyle(el);
-    const r = el.getBoundingClientRect();
-    return {
-      label: el.textContent.trim().replace(/\\s+/g, ' ').slice(0, 26),
-      tag: el.tagName.toLowerCase(),
-      size: /\\b(h-8|h-10|h-12|h-16)\\b/.exec(el.className)?.[1] || '?',
-      h: Math.round(r.height),
-      w: Math.round(r.width),
-      bg: cs.backgroundColor,
-      image: cs.backgroundImage === 'none' ? 'none' : cs.backgroundImage.slice(0, 70),
-      material: /material="(\\w+)"/.exec(el.outerHTML.slice(0, 400))?.[1] || (el.hasAttribute('data-glass-host') ? 'glass-host' : 'NONE'),
-      glassHost: el.hasAttribute('data-glass-host'),
-      canvas: !!el.querySelector('canvas'),
-    };
-  };
-  // Every element that looks like a control and is not inside another control.
-  const els = [...document.querySelectorAll('button, a')].filter((el) => {
-    const cs = getComputedStyle(el);
-    const pill = cs.borderRadius !== '0px' && parseFloat(cs.height) >= 32;
-    return pill && !el.closest('nav') && !el.closest('#mg-menu');
-  });
-  return els.map(describe);
-})()`;
+/**
+ * Is the card translucent like the documentation's example, or a solid panel?
+ *
+ * A solid card paints its own fill: its interior is uniform and clearly
+ * differs from the page behind it. Translucent glass shows the backdrop
+ * through it, so the interior tracks the backdrop's colour and varies with it.
+ */
+const check = async (page, sel, label) => {
+  const el = await page.$(sel);
+  if (!el) return `${label}: NOT FOUND`;
+  await el.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1600);
+  const b = await el.boundingBox();
+  if (!b || b.width < 60) return `${label}: too small`;
 
-const CARDS = `(() => {
-  const cards = [...document.querySelectorAll('[data-glass-host]')].filter((e) => !e.matches('button, a'));
-  return cards.slice(0, 4).map((c) => {
-    const cs = getComputedStyle(c);
-    return {
-      box: Math.round(c.getBoundingClientRect().width) + 'x' + Math.round(c.getBoundingClientRect().height),
-      bg: cs.backgroundColor,
-      image: cs.backgroundImage === 'none' ? 'none' : cs.backgroundImage.slice(0, 70),
-      border: cs.borderColor,
-    };
-  });
-})()`;
+  const y = Math.round(b.y + b.height * 0.7);
+  const shot = await page.screenshot({ clip: { x: Math.round(b.x), y, width: Math.round(b.width), height: 1 } });
+  const src = 'data:image/png;base64,' + shot.toString('base64');
+
+  // Backdrop just to the left of the card, same height.
+  const bx = Math.max(0, Math.round(b.x) - 40);
+  const bshot = await page.screenshot({ clip: { x: bx, y, width: 40, height: 1 } });
+  const bsrc = 'data:image/png;base64,' + bshot.toString('base64');
+
+  const read = async (u) => {
+    const i = new Image();
+    i.src = u;
+    await i.decode();
+    const c = document.createElement('canvas');
+    c.width = i.width;
+    c.height = i.height;
+    const x = c.getContext('2d');
+    x.drawImage(i, 0, 0);
+    const step = Math.max(1, Math.floor(i.width / 9));
+    const o = [];
+    for (let k = 0; k < i.width; k += step) o.push(Array.from(x.getImageData(k, 0, 1, 1).data).slice(0, 3));
+    return o;
+  };
+
+  const inside = await page.evaluate(read, src);
+  const outside = await page.evaluate(read, bsrc);
+
+  const n = inside.map((c) => c[0] + c[1] + c[2]);
+  const inner = n.slice(1, -1);
+  const spread = Math.max(...inner) - Math.min(...inner);
+  const mid = inside[Math.floor(inside.length / 2)];
+  const bd = outside[Math.floor(outside.length / 2)];
+  const delta = Math.abs(mid[0] - bd[0]) + Math.abs(mid[1] - bd[1]) + Math.abs(mid[2] - bd[2]);
+
+  const verdict =
+    spread > 14 ? 'TRANSLUCENT + varies (doc-like)' : delta < 25 ? 'translucent, flat backdrop' : 'SOLID panel';
+
+  return `${label}: mid=${mid.join(',')} backdrop=${bd.join(',')} spread=${spread} delta=${delta}\n    ${verdict}\n    inside : ${inside.map((c) => c.join(',')).join(' | ')}`;
+};
 
 const br = await chromium.launch();
 const ctx = await br.newContext({ viewport: { width: 1440, height: 900 } });
 const p = await ctx.newPage();
 
-for (const [label, url, scroll] of [
-  ['HOME', BASE + '/', 'projects'],
-  ['BLOG POST', BASE + '/blog/eligiusmc-hexagonal-packets/', null],
-  ['BRAND', BASE + '/brand/', 700],
-]) {
-  await p.goto(url, { waitUntil: 'networkidle' }).catch((e) => console.log('GOTO ' + e.message));
-  await p.waitForTimeout(2000);
-  if (scroll) await p.evaluate((s) => (typeof s === 'number' ? window.scrollBy(0, s) : document.getElementById(s)?.scrollIntoView({ block: 'center' })), scroll).catch(() => {});
-  await p.waitForTimeout(2200);
+await p.goto(BASE + '/blog/', { waitUntil: 'networkidle' }).catch((e) => console.log('GOTO ' + e.message));
+await p.waitForTimeout(2500);
+await p.evaluate(() => window.scrollBy(0, 420));
+await p.waitForTimeout(2200);
+console.log(await check(p, '[data-glass-host]', 'BLOG CARD '));
 
-  console.log(`\n############ ${label} — BUTTONS ############`);
-  console.log(JSON.stringify(await p.evaluate(BUTTONS), null, 1));
-  console.log(`--- CARDS ---`);
-  console.log(JSON.stringify(await p.evaluate(CARDS), null, 1));
-}
+await p.goto(BASE + '/', { waitUntil: 'networkidle' }).catch((e) => console.log('GOTO ' + e.message));
+await p.waitForTimeout(2500);
+await p.evaluate(() => document.getElementById('projects')?.scrollIntoView({ block: 'center' }));
+await p.waitForTimeout(2200);
+console.log(await check(p, '#projects [data-glass-host]', 'PROJ CARD '));
 
 await br.close();
